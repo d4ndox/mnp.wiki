@@ -39,7 +39,7 @@ wallet-file=mywallet
 # Transaction Notification
 # One confirmation.
 tx-notify=/usr/local/bin/mnp --confirmation 1 %s
-# notify at sight
+# notify if detected in txpool.
 # tx-notify=/usr/local/bin/mnp --notify-at 1 %s
 
 # Prompt for Password
