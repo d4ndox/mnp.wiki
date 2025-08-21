@@ -4,7 +4,8 @@ To make it easier for you, here is a checklist:
 ## Checklist
 Monero Named Pipes uses monero-wallet-rpc which comes with the Monero Command-line Tools. Download @ getmonero.org.
 It is recommended to use a view only wallet, because it's a hot wallet.
-
+- [ ] Download Monero command-line tools @ getmonero.org (comes with monero-wallet-cli and monero-wallet-rpc)
+- [ ] Generate a new wallet `./monero-wallet-cli --generate-new-wallet mywallet`
 - [ ] Step 1) Start monerod. It keeps the blockchain in sync.
 - [ ] Step 2) Start monero-wallet-rpc --tx-notify "/usr/bin/mnp %s". It listens on rpc port and takes care of your wallet.
 
