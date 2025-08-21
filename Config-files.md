@@ -37,7 +37,10 @@ rpc-login=username:password
 wallet-file=mywallet
 
 # Transaction Notification
-tx-notify="/usr/local/bin/mnp --confirmation 1 %s"
+# One confirmation.
+tx-notify=/usr/local/bin/mnp --confirmation 1 %s
+# notify at sight
+# tx-notify=/usr/local/bin/mnp --notify-at 1 %s
 
 # Prompt for Password
 prompt-for-password=1
