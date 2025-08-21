@@ -38,7 +38,7 @@ This command prepares a payment with the specified amount and returns a Monero U
 
 ## 2. Including a Payment ID (For Matching Orders):
 
-In scenarios where matching orders to payments is essential, such as retail transactions or invoicing. Occasionally, there are government requirements and tax regulations that stipulate that every invoice must have an incremental number. This can be ensured with a Payment ID. It simply needs to be converted into a HEX value. An integrated address with a payment ID can be created.
+In scenarios where matching orders to payments is essential, such as retail transactions or invoicing. Occasionally, there are government requirements and tax regulations that stipulate that every invoice must have an incremental number. This can be ensured with a Payment ID. It simply needs to be converted into a HEX value. An integrated address with a payment ID can be created. However, in the example below, a random hexadecimal number is used.
 
 ### **Generate a Payment ID:**
 Generate a unique 16-hex character payment ID using tools like OpenSSL:
