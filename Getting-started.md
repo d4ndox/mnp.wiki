@@ -1,0 +1,16 @@
+## How to run mnp?
+
+Monero Named Pipes uses monero-wallet-rpc which comes with the Monero Command-line Tools. Download @ getmonero.org.
+It is recommended to use a view only wallet, because it's a hot wallet.
+
+- [ ] Step 1) Start monerod. It keeps the blockchain in sync.
+- [ ] Step 2) Start monero-wallet-rpc --tx-notify "/usr/bin/mnp %s". It listens on rpc port and takes care of your wallet.
+
+```bash
+$ mnp --init
+$ monerod
+$ monero-wallet-rpc --tx-notify "/usr/local/bin/mnp --confirmation 1 %s" --rpc-bind-ip 127.0.0.1 --rpc-bind-port 18083 --rpc-login username:password --wallet-file mywallet --prompt-for-password
+$ mnp-payment --list
+```
+
+If `mnp-payment --list` fails, adapt rpc configuration in `~/.mnp.ini`
