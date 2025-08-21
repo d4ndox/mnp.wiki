@@ -23,3 +23,22 @@ pipe = rw-------                ;permission of pipes rwxrwxrwx
 ```
 # ~/.monero-wallet-rpc.cfg
 
+```bash
+# Monero Wallet RPC Configuration File
+
+# RPC Server Settings
+rpc-bind-ip=127.0.0.1
+rpc-bind-port=18083
+
+# Authentication
+rpc-login=username:password
+
+# Wallet File Path
+wallet-file=mywallet
+
+# Transaction Notification
+tx-notify="/usr/local/bin/mnp --confirmation 1 %s"
+
+# Prompt for Password
+prompt-for-password=1
+```
