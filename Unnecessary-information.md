@@ -1,4 +1,4 @@
-## Color bash
+## Color bash pipe
 
 You might consider changing the default color for 'ls' by adding this to your bashrc:
 ```bash
