@@ -1,4 +1,4 @@
-# Config file ~/.mnp.ini:
+# ~/.mnp.ini
 
 The config file makes things easier. It is used by `mnp`, `mnpd` and `mnp-payment`.
 
@@ -21,5 +21,5 @@ workdir = /tmp/mywallet         ;wallet working directory
 mode = rwx------                ;permission of workdir rwxrwxrwx
 pipe = rw-------                ;permission of pipes rwxrwxrwx
 ```
-# Config file ~/.monero-wallet-rpc.cfg:
+# ~/.monero-wallet-rpc.cfg
 
