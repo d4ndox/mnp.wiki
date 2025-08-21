@@ -16,7 +16,7 @@ _To ensure that communication between monero-wallet-rpc and mnp works well, the 
 - [ ] Start `mnp --init` it creates the working directory `/tmp/mywallet`,
 - [ ] Start `monerod`. It keeps the blockchain in sync,
 - [ ] Start monero-wallet-rpc --tx-notify "/usr/bin/mnp %s". It listens on rpc port and takes care of your wallet,
-- [ ] Optional start `mnpd --verbose`. If you are interested in bc_height and total balance.
+- [ ] Optional start `mnpd --verbose`. If you are interested in _bc_height_ and _total_balance_.
 Example:
 ```bash
 monero-wallet-rpc --tx-notify "/usr/local/bin/mnp --confirmation 1 %s" --rpc-bind-ip 127.0.0.1 --rpc-bind-port 18083 --rpc-login 
