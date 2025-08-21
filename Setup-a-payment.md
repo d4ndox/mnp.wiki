@@ -1,0 +1,1 @@
+To set up a payment using mnp, you have several options based on your specific requirements:
