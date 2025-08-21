@@ -15,6 +15,21 @@ transactions
      └── "paymentId_1"
 ```
 
+Licence: »MIT«
+
+Author: »Unknown« (d4ndo)
+
+```bash
+
+     __
+w  c(..)o     (
+ \__(-)     __)
+     /\    (
+    /(_)___)
+   w /|
+    | \
+   m  m | Monero Named Pipes.
+```
+
+mnp is a hobby project. Fun has the highest priority.
 It enables users to control and track incoming payments through command-line tools.
-
-
