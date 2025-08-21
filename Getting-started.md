@@ -9,7 +9,7 @@ _It is recommended to use a view only wallet, because it's a hot wallet._
 - [ ] Generate a new wallet `monero-wallet-cli --generate-new-wallet mywallet`,
 - [ ] Generate a view only wallet [OPTIONAL] `./monero-wallet-cli --generate-from-view-key view-only-wallet` [OPTIONAL],
 - [ ] Download and compile mnp. see `[build mnp](https://github.com/d4ndox/mnp/wiki/Build-mnp)`.
-[text](https://github.com/d4ndox/mnp/wiki/Build-mnp)
+[text](https://github.com/d4ndox/mnp/wiki/Build-mnp.)
 
 
 
