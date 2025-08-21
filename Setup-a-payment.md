@@ -1,6 +1,6 @@
 To set up a payment using mnp, you have several options based on your specific requirements:
 
-## Simple Transfer (No Payment ID):
+## 1. Simple Transfer (No Payment ID):
 
 For simple transfers, such as donations or general payments, you can create a new subaddress and provide it to the payer.
 
@@ -66,3 +66,20 @@ If a specific amount needs to be included in the payment, you can do so using th
 monero:AAkPz3y5yNweDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhfT5kqxkfnou78gMMeg?tx_amount=0.000000050000
 ```
 This command sets the payment amount and returns a Monero URI string for inclusion in invoices or payment requests.
+
+## 3. Create a QR-Code (For Customer Convenience):
+To facilitate easy payment by customers using mobile Monero wallets, you can generate a QR code from the payment URI.
+
+### **Install QR Code Generator:**
+Ensure you have a QR code generator installed on your system. You can install qrencode using:
+```bash
+sudo apt-get install qrencode
+```
+### **Generate QR Code:**
+Use qrencode to generate a QR code from the Monero URI string:
+```bash
+mnp-payment --subaddr 1 | tr -d '\n' | qrencode -t UTF8
+```
+Monerujo has some problems with \n terminated strings, so it is better to remove them.
+
+These methods provide flexible options for setting up payments using mnp. Every output of ```mnp-payment``` can be used to create an QR-Code. 
