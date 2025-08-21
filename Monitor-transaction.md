@@ -1,4 +1,4 @@
-## How to Monitor /tmp/wallet
+## How to Monitor /tmp/wallet/transactions
 
 ### Using a simple poller bash script:
 
