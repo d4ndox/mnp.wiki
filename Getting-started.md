@@ -1,5 +1,5 @@
 Getting started is the hardest part. It requires patience and some preparation.
-To make it easier for you, here is a checklist:
+Below is a checklist to make it easier for you:
 
 ## Checklist
 _It is recommended to use a view only wallet, because it's a hot wallet._
