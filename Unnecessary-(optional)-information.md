@@ -1,6 +1,6 @@
-## Color bash pipe
+## Change the color of pipe using ls
 
-You might consider changing the default color for 'ls' by adding this to your bashrc:
+You might consider changing the default color for a pipe in the 'ls' configuration by adding this to your bashrc:
 ```bash
  echo 'LS_COLORS=$LS_COLORS:"pi=00;35"' >> ~/.bashrc
 ```
