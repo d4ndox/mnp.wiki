@@ -33,7 +33,6 @@ Usage: mnp [OPTION] [TXID]
 mnp-payment is used to prepare a payment.
 
 ```bash
-```bash
 Usage: mnp-payment [OPTION] [PAYMENT_ID]
 
   [PAYMENT_ID]
