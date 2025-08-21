@@ -6,7 +6,7 @@ Close the working directory /tmp/myallet/. If you stopped all monitoring, you mi
 # remove the workdir /tmp/mywallet
 $ mnp --cleanup
 ```
-## Commandline option
+## Command line option
 ### mnp
 
 mnp is called from monero-wallet-rpc --tx-notify or some other source that provides you with an incoming transaction ID.
