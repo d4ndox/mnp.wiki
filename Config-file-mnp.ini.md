@@ -1,6 +1,6 @@
 # Config file ~/.mnp.ini:
 
-The config file makes things easier. It is used by both `mnp` and `mnp-payment`.
+The config file makes things easier. It is used by `mnp`, `mnpd` and `mnp-payment`.
 
 ```bash
 ; Monero named pipes (mnp)
