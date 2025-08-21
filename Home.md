@@ -1,4 +1,4 @@
-# Monero Named Pipes
+## Monero Named Pipes
 
 Monero named pipes (mnp) is a lightweight wallet designed to monitor incoming payments within a Unix shell environment. It uses named pipes for interaction, creating a set of files and directories within a specified working directory. Default: */tmp/mywallet/*.
 
@@ -14,6 +14,9 @@ transactions
  └── txid_3
      └── "paymentId_1"
 ```
+It enables users to control and track incoming payments through command-line tools.
+
+## Information
 
 Licence: »MIT«
 
@@ -32,4 +35,3 @@ w  c(..)o     (
 ```
 
 mnp is a hobby project. Fun has the highest priority.
-It enables users to control and track incoming payments through command-line tools.
