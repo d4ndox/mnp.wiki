@@ -1,5 +1,7 @@
-## How to run mnp?
+Getting started is the hardest part. It requires patience and some preparation.
+To make it easier for you, here is a checklist:
 
+## Checklist
 Monero Named Pipes uses monero-wallet-rpc which comes with the Monero Command-line Tools. Download @ getmonero.org.
 It is recommended to use a view only wallet, because it's a hot wallet.
 
