@@ -1,6 +1,4 @@
-## How to Monitor /tmp/wallet/transactions
-
-### Using a simple poller bash script:
+## Monitor /tmp/wallet/transactions
 
 ```bash
 #!/bin/bash
@@ -36,5 +34,18 @@ while true; do
         fi
     done
     sleep 1
+done
+```
+
+## Monitor /tmp/wallet/bc_height
+
+```bash
+#!/bin/bash
+
+FILE="/tmp/mywallet/bc_height"
+
+inotifywait -m -e close_write "$FILE" --format '%w %e %f' | while read path action file; do
+        bcheight=$(cat "$FILE")
+        echo "$bcheight"
 done
 ```
