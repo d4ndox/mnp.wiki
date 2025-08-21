@@ -1,4 +1,4 @@
-## Monero Named pipe (mnp)
+## mnp
 
 mnp is called from monero-wallet-rpc --tx-notify or some other source that provides you with an incoming transaction ID.
 
@@ -28,7 +28,7 @@ Usage: mnp [OPTION] [TXID]
            delete workdir.
 ```
 
-## Monero Named Pipe payment (mnp-payment)
+## mnp-payment
 
 mnp-payment is used to prepare a payment.
 
@@ -55,4 +55,18 @@ Usage: mnp-payment [OPTION] [PAYMENT_ID]
   -x  --amount [AMOUNT]
                AMOUNT is specified in piconero.
                returns a URI string.
+```
+
+## mnpd (daemon)
+
+mnpd listens for changes from monero-wallet-rpc and notifies the user at /tmp/mywallet
+
+```bash
+Usage: mnpd [OPTION]
+
+  -a  --account [ACCOUNT]
+               Monero account number. 0 = default.
+
+  -w, --workdir
+               open Monero Named Pipes here.
 ```
