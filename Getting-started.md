@@ -7,7 +7,7 @@ _It is recommended to use a view only wallet, because it's a hot wallet._
 ### Prepare
 - [ ] Download Monero command-line tools @ getmonero.org (comes with monero-wallet-cli, monerod and monero-wallet-rpc)
 - [ ] Generate a new wallet `monero-wallet-cli --generate-new-wallet mywallet`
-- [ ] Generate a view key wallet [OPTIONAL] `./monero-wallet-cli --generate-from-view-key myviewkey-wallet` [OPTIONAL]
+- [ ] Generate a view only wallet [OPTIONAL] `./monero-wallet-cli --generate-from-view-key view-only-wallet` [OPTIONAL]
 ### Configure
 _To ensure that communication between monero-wallet-rpc and mnp works well, the configuration files should be coordinated._
 - [ ] Edit the config file ~/.monero-wallet-rpc.cfg
