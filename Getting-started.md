@@ -2,7 +2,7 @@ Getting started is the hardest part. It requires patience and some preparation.
 To make it easier for you, here is a checklist:
 
 ## Checklist
-Monero Named Pipes uses monero-wallet-rpc which comes with the Monero Command-line Tools. It is recommended to use a view only wallet, because it's a hot wallet.
+_It is recommended to use a view only wallet, because it's a hot wallet._
 
 ### Prepare
 - [ ] Download Monero command-line tools @ getmonero.org (comes with monero-wallet-cli, monerod and monero-wallet-rpc)
