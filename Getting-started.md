@@ -11,8 +11,9 @@ _It is recommended to use a view only wallet, because it's a hot wallet._
 - [ ] Compile mnp. See [build mnp](https://github.com/d4ndox/mnp/wiki/Build-mnp.).
 ### Configure
 _To ensure that communication between monero-wallet-rpc and mnp works well, the configuration files should be coordinated._
-- [ ] Edit the config file `vim ~/.monero-wallet-rpc.cfg`, see [config files mnp.ini](https://github.com/d4ndox/mnp/wiki/Config-files#mnpini),
-- [ ] Edit the config file `~/.mnp.ini`.
+See [config files](https://github.com/d4ndox/mnp/wiki/Config-files)
+- [ ] Edit the config file `vim ~/.monero-wallet-rpc.cfg`,
+- [ ] Edit the config file `vim ~/.mnp.ini`.
 ### Run
 - [ ] Start `mnp --init` it creates the working directory `/tmp/mywallet`,
 - [ ] Start `monerod`. It keeps the blockchain in sync,
