@@ -15,14 +15,14 @@ _To ensure that communication between monero-wallet-rpc and mnp works well, the 
 ### Run
 - [ ] Start `mnp --init` it creates the working directory `/tmp/mywallet`,
 - [ ] Start `monerod`. It keeps the blockchain in sync,
-- [ ] Start `monero-wallet-rpc --tx-notify "/usr/bin/mnp %s"`. It listens on rpc port and takes care of your wallet,
+- [ ] Start `monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfg"`. It listens on rpc port and takes care of your wallet,
 - [ ] Optional start `mnpd --verbose`. If you are interested in _bc_height_ and _total_balance_.
 
 ### Example:
 ```bash
 $ mnp --init
 $ monerod
-$ monero-wallet-rpc --tx-notify "/usr/local/bin/mnp --confirmation 1 %s" --rpc-bind-ip 127.0.0.1 --rpc-bind-port 18083 --rpc-login username:password --wallet-file mywallet --prompt-for-password
+$ monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfgusername:password
 $ mnp-payment --list
 ```
 If `mnp-payment --list` fails, adapt rpc configuration in `~/.mnp.ini`
