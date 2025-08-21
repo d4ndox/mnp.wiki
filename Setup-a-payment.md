@@ -9,7 +9,7 @@ For simple transfers, such as donations or general payments, you can create a ne
 $ mnp-payment --newaddr
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
-This command generates a new Monero subaddress, providing enhanced privacy and security for receiving payments.
+This command generates a new Monero subaddress, providing enhanced privacy and security for receiving payments (recommended).
 
 ### **List All Subaddresses:**
 To list all existing subaddresses along with their indices, you can use:
@@ -38,7 +38,7 @@ This command prepares a payment with the specified amount and returns a Monero U
 
 ## 2. Including a Payment ID (For Matching Orders):
 
-In scenarios where matching orders to payments is essential, such as retail transactions or invoicing. Occasionally, there are government requirements and tax regulations that stipulate that every invoice must have an incremental number. This can be ensured with a Payment ID. It simply needs to be converted into a HEX value. An integrated address with a payment ID can be created. However, in the example below, a random hexadecimal number is used.
+In scenarios where matching orders to payments is essential, such as retail transactions or invoicing. Occasionally, there are government requirements and tax regulations that stipulate that every invoice must have an incremental number. This can be ensured with a Payment ID. It simply needs to be converted into a HEX value. An integrated address with a payment ID can be created. However, in the example below, a random hexadecimal number is used. (^⁻Simple Transfer is recommended, when you have a choice)
 
 ### **Generate a Payment ID:**
 Generate a unique 16-hex character payment ID using tools like OpenSSL:
