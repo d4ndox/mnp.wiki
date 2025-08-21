@@ -1,6 +1,6 @@
 ## Monero Named pipe (mnp)
 
-mnp is called from monero-wallet-rpc --tx-notify or some other source.
+mnp is called from monero-wallet-rpc --tx-notify or some other source that provides you with an incoming transaction ID.
 
 ```bash
 Usage: mnp [OPTION] [TXID]
