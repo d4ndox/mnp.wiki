@@ -9,7 +9,10 @@ _It is recommended to use a view only wallet, because it's a hot wallet._
 - [ ] Generate a new wallet `monero-wallet-cli --generate-new-wallet mywallet`,
 - [ ] Generate a view only wallet [OPTIONAL] `./monero-wallet-cli --generate-from-view-key view-only-wallet` [OPTIONAL],
 - [ ] Download and compile mnp. see `[build mnp](https://github.com/d4ndox/mnp/wiki/Build-mnp)`.
-https://github.com/d4ndox/mnp/wiki/Build-mnp
+[text](https://github.com/d4ndox/mnp/wiki/Build-mnp)
+
+
+
 ### Configure
 _To ensure that communication between monero-wallet-rpc and mnp works well, the configuration files should be coordinated._
 - [ ] Edit the config file `~/.monero-wallet-rpc.cfg`,
