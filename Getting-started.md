@@ -24,7 +24,7 @@ See ([config files](https://github.com/d4ndox/mnp/wiki/Config-files)):
 ```bash
 $ mnp --init
 $ monerod
-$ monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfgusername:password
+$ monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfg
 $ mnp-payment --list
 ```
 If `mnp-payment --list` fails, adapt rpc configuration in `~/.mnp.ini`
