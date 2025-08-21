@@ -1,4 +1,4 @@
-Getting started is the hardest part. It requires patience and some preparation.
+Getting started is the **hardest part**. It requires patience and some preparation.
 Below is a checklist to make it easier for you:
 
 ## Checklist
