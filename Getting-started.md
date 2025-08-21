@@ -11,6 +11,13 @@ _It is recommended to use a view only wallet, because it's a hot wallet._
 ### Run
 - [ ] Start `monerod`. It keeps the blockchain in sync.
 - [ ] Start monero-wallet-rpc --tx-notify "/usr/bin/mnp %s". It listens on rpc port and takes care of your wallet.
+Example:
+```bash
+monero-wallet-rpc --tx-notify "/usr/local/bin/mnp --confirmation 1 %s" --rpc-bind-ip 127.0.0.1 --rpc-bind-port 18083 --rpc-login 
+```
+### Configure
+- [ ] ~/.mnp.ini
+
 ```bash
 $ mnp --init
 $ monerod
