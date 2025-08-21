@@ -20,3 +20,6 @@ account = 0                     ;choose account
 workdir = /tmp/mywallet         ;wallet working directory
 mode = rwx------                ;permission of workdir rwxrwxrwx
 pipe = rw-------                ;permission of pipes rwxrwxrwx
+```
+# Config file ~/.monero-wallet-rpc.cfg:
+
