@@ -16,6 +16,9 @@ transactions
 ```
 It enables users to control and track incoming payments through command-line tools.
 
+<img width="1014" height="233" alt="mnp" src="https://github.com/user-attachments/assets/8dede50b-011d-41cc-a00e-aad4a9eeee9b" />
+
+
 ## Information
 
 Licence: »MIT«
