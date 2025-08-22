@@ -17,7 +17,8 @@ See ([config files](https://github.com/d4ndox/mnp/wiki/Config-files)):
 ### Run
 - [ ] Start `mnp --init` it creates the working directory `/tmp/mywallet`,
 - [ ] Start `monerod`. It keeps the blockchain in sync,
-- [ ] Start `monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfg"`. It listens on rpc port and takes care of your wallet,
+- [ ] Start `monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfg"`. It listens on rpc port and takes care of your wallet.
+_don't forget to enter your wallet password_,
 - [ ] Optional start `mnpd --verbose`. If you are interested in _bc_height_ and _total_balance_.
 
 ### Example:
