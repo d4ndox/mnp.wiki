@@ -30,11 +30,13 @@ pipe = rw-------                ;permission of pipes rwxrwxrwx
 rpc-bind-ip=127.0.0.1
 rpc-bind-port=18083
 
-# Authentication
+# RPC Authentication
 rpc-login=username:password
 
 # Wallet File Path
 wallet-file=mywallet
+# Wallet password - 
+password=mywalletpassword
 
 # Transaction Notification
 # One confirmation.
@@ -44,9 +46,6 @@ tx-notify=/usr/local/bin/mnp --confirmation 1 %s
 
 # Run as daemon
 detach=1
-
-# Wallet password - 
-password=mywalletpassword
 
 # Prompt for Password
 # prompt-for-password=1
