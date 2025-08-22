@@ -31,4 +31,5 @@ $ mnp-payment --list
 If `mnp-payment --list` fails, adapt rpc configuration in `~/.mnp.ini`
 
 ### Next Step
-The next step from here is to [setup a payment](https://github.com/d4ndox/mnp/wiki/Setup-a-payment).
+The next step from here is to [setup a payment](https://github.com/d4ndox/mnp/wiki/Setup-a-payment)
+and [monitor a paymnet](https://github.com/d4ndox/mnp/wiki/Monitor-a-payment).
