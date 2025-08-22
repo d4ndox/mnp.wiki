@@ -21,7 +21,7 @@ See ([config files](https://github.com/d4ndox/mnp/wiki/Config-files)):
 _Don't forget to enter your wallet password_,
 - [ ] Optional start `mnpd --verbose`. If you are interested in _bc_height_ and _total_balance_.
 
-### Example:
+#### Example:
 ```bash
 $ mnp --init
 $ monerod
