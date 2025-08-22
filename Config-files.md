@@ -42,6 +42,12 @@ tx-notify=/usr/local/bin/mnp --confirmation 1 %s
 # notify if detected in txpool.
 # tx-notify=/usr/local/bin/mnp --notify-at 1 %s
 
+# Run as daemon
+detach=1
+
+# Wallet password - 
+password=mywalletpassword
+
 # Prompt for Password
-prompt-for-password=1
+# prompt-for-password=1
 ```
