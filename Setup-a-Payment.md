@@ -1,4 +1,4 @@
-To set up a payment using mnp, you have several options based on your specific requirements:
+To set up a payment using mnp-payment, you have several options based on your specific requirements:
 
 ## 1. Simple Transfer (No Payment ID):
 
@@ -9,7 +9,7 @@ This is the recommended way to set up a payment.
 $ mnp-payment --newaddr
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
-This command generates a new Monero subaddress for enhanced privacy and security.
+This command generates a new Monero subaddress for enhanced privacy.
 
 ### **List All Subaddresses:**
 ```bash
@@ -20,7 +20,6 @@ $ mnp-payment --list
 This command lists all subaddresses, including the primary address (index 0).
 
 ### **Select a Specific Subaddress:**
-If you prefer to specify a particular subaddress, you can do so by providing its index:
 ```bash
 $ mnp-payment --subaddr 1
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
@@ -28,12 +27,13 @@ Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASM
 This command selects the subaddress at index 1 for receiving payments.
 
 #### **Add an Amount:**
-After selecting a subaddress, you can specify the payment amount in piconero (the smallest unit of Monero):
 ```bash
+$ mnp-paymenr --newadd --amount 65000
+# OR 
 $ mnp-payment --subaddr 1 --amount 650000
 monero:Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB?tx_amount=0.000000650000
 ```
-This command prepares a payment with the specified amount and returns a Monero URI string, which can be provided to the payer.0
+This command prepares a payment with the specified amount and returns a Monero URI string.
 
 ## 2. Including a Payment ID (For Matching Orders):
 
