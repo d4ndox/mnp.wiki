@@ -28,7 +28,7 @@ This command selects the subaddress at index 1 for receiving payments.
 
 #### **Add an Amount:**
 ```bash
-$ mnp-paymenr --newadd --amount 65000
+$ mnp-payment --newadd --amount 65000
 # OR 
 $ mnp-payment --subaddr 1 --amount 650000
 monero:Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB?tx_amount=0.000000650000
