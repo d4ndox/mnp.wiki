@@ -4,14 +4,14 @@ To set up a payment using mnp-payment, you have several options based on your sp
 
 This is the recommended way to set up a payment.
 
-### **Create a New Subaddress:**
+### Create a New Subaddress:
 ```bash
 $ mnp-payment --newaddr
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
 This command generates a new Monero subaddress for enhanced privacy.
 
-### **List All Subaddresses:**
+### List All Subaddresses:
 ```bash
 $ mnp-payment --list
 0 "A13iyF9bN7ReDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhSwjahXd"
@@ -19,14 +19,14 @@ $ mnp-payment --list
 ```
 This command lists all subaddresses, including the primary address (index 0).
 
-### **Select a Specific Subaddress:**
+### Select a Specific Subaddress:
 ```bash
 $ mnp-payment --subaddr 1
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
 This command selects the subaddress at index 1 for receiving payments.
 
-#### **Add an Amount:**
+### Add an Amount:
 ```bash
 $ mnp-payment --newadd --amount 65000
 # OR 
