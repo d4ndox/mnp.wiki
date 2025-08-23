@@ -2,14 +2,14 @@ To set up a payment using mnp, you have several options based on your specific r
 
 ## 1. Simple Transfer (No Payment ID):
 
-For simple transfers, such as donations or general payments, you can create a new subaddress and provide it to the payer.
+This is the recommended way to set up a payment.
 
 ### **Create a New Subaddress:**
 ```bash
 $ mnp-payment --newaddr
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
-This command generates a new Monero subaddress, providing enhanced privacy and security for receiving payments (recommended).
+This command generates a new Monero subaddress for enhanced privacy and security.
 
 ### **List All Subaddresses:**
 To list all existing subaddresses along with their indices, you can use:
