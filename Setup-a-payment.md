@@ -12,13 +12,12 @@ Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASM
 This command generates a new Monero subaddress for enhanced privacy and security.
 
 ### **List All Subaddresses:**
-To list all existing subaddresses along with their indices, you can use:
 ```bash
 $ mnp-payment --list
 0 "A13iyF9bN7ReDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhSwjahXd"
 1 "Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB"
 ```
-This command lists all subaddresses associated with your Monero wallet, including the primary address (0).
+This command lists all subaddresses, including the primary address (index 0).
 
 ### **Select a Specific Subaddress:**
 If you prefer to specify a particular subaddress, you can do so by providing its index:
