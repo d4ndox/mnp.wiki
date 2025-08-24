@@ -37,7 +37,7 @@ sg mnp-group -c "mnp --init"
 
 Note: The sg command is only called once. Subsequent calls are not necessary as long as /tmp/mywallet exists. The mnp --init command also sets the S_ISGID flag, ensuring that new directories inherit the group ownership from their parent group ID.
 
-## Secure shell (ssh)
+## Secure Shell (ssh)
 
 ### Using mnp-payment on a remote host:
 
@@ -89,15 +89,15 @@ while true; do
 done
 ```
 
-## Man in the Middle attack
+## Man in the Middle Attack
 
-### Sign a Payment
+### Sign a payment
 ```bash
 mnp-payment --subaddr 23 --amount 3334566 | gpg --clearsign > signedpayment.txt
 mnp-payment --subaddr 23 --amount 3334566 | gpg --clearsign | mutt -s "Monero Payment Request" recipient@example.com
 ```
 
-### Verify a Payment
+### Verify a payment
 ```bash
 cat signedpayment.txt | gpg --verify
 ```
