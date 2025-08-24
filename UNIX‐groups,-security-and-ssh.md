@@ -27,7 +27,8 @@ Assign ownership and permissions to mnp directories:
 vim ~/.mnp.ini
 [cfg]                           ;workdir configuration
 workdir = /tmp/mywallet         ;wallet working directory
-mode = rwxrwx---                ;mode of workdir and pipes rwxrwxrwx
+mode = rwx------                ;permission of workdir rwxrwxrwx
+pipe = rw-------                ;permission of pipes rwxrwxrwx
 
 # sg is only called once:
 # another call of sg wont be necessary 
