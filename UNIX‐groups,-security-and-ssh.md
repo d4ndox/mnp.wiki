@@ -1,40 +1,38 @@
-## *UNIX*-groups / restricted user.
+# Enhancing mnp (Monero Named Pipes) Security Using Unix Groups
 
-To enhance the security of mnp (Monero Named Pipes) using Unix groups, you can follow these steps:
+## Creating a Dedicated Group and User for Monero Named Pipes
 
-Creating a new group and user for Monero Named Pipes.
-
+### 1. Create a new user and group for mnp:
 ```bash
 sudo useradd mnp
 sudo groupadd mnp-group
 sudo usermod --append -G mnp-group mnp
-#To refresh your login permissions
+```
+
+### 2. Refresh your login permissions:
+```bash
 su -l mnp
 ```
 
-Set permissions on mnp commands:
+## Setting Permissions on mnp Commands
+
+### 1. Assign ownership and permissions to mnp commands:
 
 ```bash
-# Set permissions on mnp commands
 sudo chown mnp:mnp-group /usr/local/bin/mnp /usr/local/bin/mnpd /usr/local/bin/mnp-payment
 sudo chmod 750 /usr/local/bin/mnp /usr/local/mnpd /usr/local/bin/mnp-payment
 ```
-
-Assign ownership and permissions to mnp directories:
-
+Add the following configuration to the ~/.mnp.ini file:
 ```bash
-# To assign ownership and permissions to MNP directories edit the files ~/.mnp.ini
-vim ~/.mnp.ini
 [cfg]                           ;workdir configuration
 workdir = /tmp/mywallet         ;wallet working directory
 mode = rwx------                ;permission of workdir rwxrwxrwx
 pipe = rw-------                ;permission of pipes rwxrwxrwx
+```
+### 2. Initialize the mnp environment:
 
-# sg is only called once:
-# another call of sg wont be necessary 
-# as long as /tmp/mywallet is existing.
+```bash
 sg mnp-group -c "mnp --init"
 ```
 
-mnp --init will also set the S_ISGID flag.
-S_ISGID:  The new directory will inherit the group ownership from its parent-group-ID from now on.
+Note: The sg command is only called once. Subsequent calls are not necessary as long as /tmp/mywallet exists. The mnp --init command also sets the S_ISGID flag, ensuring that new directories inherit the group ownership from their parent group ID.
