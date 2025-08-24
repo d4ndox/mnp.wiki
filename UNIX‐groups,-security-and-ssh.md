@@ -16,7 +16,7 @@ Set permissions on mnp commands:
 
 ```bash
 # Set permissions on mnp commands
-sudo chown mnp:mnp-group /usr/local/bin/mnp /usr/local/bin/mnp-payment
+sudo chown mnp:mnp-group /usr/local/bin/mnp /usr/local/bin/mnpd /usr/local/bin/mnp-payment
 sudo chmod 750 /usr/local/bin/mnp /usr/local/mnpd /usr/local/bin/mnp-payment
 ```
 
