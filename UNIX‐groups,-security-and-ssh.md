@@ -13,3 +13,27 @@ su -l mnp
 ```
 
 Set permissions on mnp commands:
+
+```bash
+# Set permissions on mnp commands
+sudo chown mnp:mnp-group /usr/local/bin/mnp /usr/local/bin/mnp-payment
+sudo chmod 750 /usr/local/bin/mnp /usr/local/mnpd /usr/local/bin/mnp-payment
+```
+
+Assign ownership and permissions to mnp directories:
+
+```bash
+# To assign ownership and permissions to MNP directories edit the files ~/.mnp.ini
+vim ~/.mnp.ini
+[cfg]                           ;workdir configuration
+workdir = /tmp/mywallet         ;wallet working directory
+mode = rwxrwx---                ;mode of workdir and pipes rwxrwxrwx
+
+# sg is only called once:
+# another call of sg wont be necessary 
+# as long as /tmp/mywallet is existing.
+sg mnp-group -c "mnp --init"
+```
+
+mnp --init will also set the S_ISGID flag.
+S_ISGID:  The new directory will inherit the group ownership from its parent-group-ID from now on.
