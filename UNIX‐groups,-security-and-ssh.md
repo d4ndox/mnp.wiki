@@ -1,4 +1,4 @@
-# Enhancing mnp (Monero Named Pipes) Security Using Unix Groups
+# Enhancing Security Using Unix Groups
 
 ## Creating a Dedicated Group and User for Monero Named Pipes
 
