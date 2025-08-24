@@ -43,7 +43,7 @@ Note: The sg command is only called once. Subsequent calls are not necessary as 
 
 ```bash
 #return integrated address
-$ openssl rand --hex 8 | ssh -T mnp@mywallethost "mnp-payment --amount 5555" 
+openssl rand --hex 8 | ssh -T mnp@mywallethost "mnp-payment --amount 5555" 
 ```
 
 ### Using mnp on a remote host
