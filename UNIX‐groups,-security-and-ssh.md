@@ -36,3 +36,55 @@ sg mnp-group -c "mnp --init"
 ```
 
 Note: The sg command is only called once. Subsequent calls are not necessary as long as /tmp/mywallet exists. The mnp --init command also sets the S_ISGID flag, ensuring that new directories inherit the group ownership from their parent group ID.
+
+## Secure shell (ssh)
+
+### Using mnp-payment on a remote host:
+
+```bash
+#return integrated address
+$ openssl rand --hex 8 | ssh -T mnp@mywallethost "mnp-payment --amount 5555" 
+```
+
+### Using mnp on a remote host
+```bash
+#!/bin/bash
+REMOTE_USER="mnp"
+REMOTE_HOST="mywallet_host"
+REMOTE_DIR="/tmp/mywallet/transactions"
+
+known=""
+
+# Function to handle reading from a pipe
+read_pipe() {
+    local file="$1"
+    local amount
+
+    # Set timeout for cat command (125 minutes)
+    if ! amount=$(ssh "$REMOTE_USER@$REMOTE_HOST" "timeout 125m cat '${REMOTE_DIR}/${file}'"); then
+        # Handle timeout - write to syslog and exit
+        echo "Timeout occurred while reading from $file" >&2
+        logger "Timeout occurred while reading from $file"
+        exit 1
+    fi
+
+    echo "Received from $file: $amount"
+}
+
+while true; do
+    # Find all named pipes in the remote directory
+    remote_fifos=$(ssh "$REMOTE_USER@$REMOTE_HOST" "find '$REMOTE_DIR' -type p 2>/dev/null")
+
+    for fifo in $remote_fifos; do
+        file=$(basename "$fifo")
+        if [[ ! "$known" =~ "$file" ]]; then
+            echo "New transaction detected: $file"
+            known="$known $file"
+            (
+                read_pipe "$file"
+            ) &
+        fi
+    done
+    sleep 1
+done
+```
