@@ -88,3 +88,16 @@ while true; do
     sleep 1
 done
 ```
+
+## Man in the Middle attack
+
+### Sign a Payment
+```bash
+mnp-payment --subaddr 23 --amount 3334566 | gpg --clearsign > signedpayment.txt
+mnp-payment --subaddr 23 --amount 3334566 | gpg --clearsign | mutt -s "Monero Payment Request" recipient@example.com
+```
+
+### Verify a Payment
+```bash
+cat signedpayment.txt | gpg --verify
+```
