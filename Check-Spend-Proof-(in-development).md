@@ -17,8 +17,8 @@ transactionid="$1"
 
 echo $transactionid | ./mnp --spend-proof --signature $(cat monero_spend_proof)
 if [ $? -eq 0 ]; then
-    echo "bad signature: $transactionid"
+    echo "good signature: $transactionid"
     else
-    echo "good signature: $transactionid" 
+    echo "bad signature: $transactionid" 
 fi
 ```
