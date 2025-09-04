@@ -1,7 +1,12 @@
 ## Check Spend Proof
 
 ```bash
-echo ff302c0df12b76118531cce1a95920c707ef7795893911f0e07fe78b61473967 | ./mnp --spend-proof --message "First Payment" --signature $(cat monero_spend_proof)
+mnp --spend-proof --message "test" --signature $(cat spend_proof_message) d92f0f04e275df7137cad55cd984ecd64733aae77e58dd5099a8fce0c83e3c31 > /dev/null
+if [ $? -eq 0 ]; then
+    echo "valid signature"
+else
+    echo "invalid signature"
+fi
 ```
 
 
