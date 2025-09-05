@@ -38,7 +38,7 @@ done
 ```
 
 ## Monitor /tmp/wallet/bc_height
-
+requires _mnpd running_
 ```bash
 #!/bin/bash
 
@@ -51,7 +51,7 @@ done
 ```
 
 ## Monitor /tmp/wallet/balance
-
+requires _mnpd running_
 ```bash
 #!/bin/bash
 
