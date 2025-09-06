@@ -24,7 +24,7 @@ mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVq
 #OR
 echo c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214 | mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg --signature $(cat monero_tx_proof)
 ```
-Returns **amount** and **confirmation**
+Returns : **amount** and **confirmation**
 
 You can also test for the return value of mnp. 
 ```bash
