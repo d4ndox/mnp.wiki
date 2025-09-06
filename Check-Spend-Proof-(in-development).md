@@ -35,7 +35,7 @@ else
 fi
 ```
 
-## Example script
+## Example Script
 
 ```bash
 #!/bin/bash
