@@ -5,7 +5,7 @@ mnp --spend-proof --signature $(cat monero_spend_proof) 11ed34037e69d7f3b17803c8
 # OR 
 echo 11ed34037e69d7f3b17803c836b467f439f02463d47612a8685d3bfd0efbc6e9 | mnp --spend-proof --signature $(cat monero_spend_proof)
 ```
-Returns : true or false
+Returns : **true** or **false**
 
 You can also test for the return value of mnp. (pipe the output to /dev/null)
 ```bash
@@ -24,7 +24,7 @@ mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVq
 #OR
 echo c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214 | mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg --signature $(cat monero_tx_proof)
 ```
-Returns amount and confirmation
+Returns **amount** and **confirmation**
 
 You can also test for the return value of mnp. 
 ```bash
