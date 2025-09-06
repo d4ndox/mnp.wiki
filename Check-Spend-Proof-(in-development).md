@@ -23,10 +23,13 @@ fi
 mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg --signature $(cat monero_tx_proof) c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214
 #OR
 echo c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214 | mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg --signature $(cat monero_tx_proof)
+```
+Returns amount and confirmation
+
+```bash
 if [ $? -eq 0 ]; then
     echo "valid signature"
 else
     echo "invalid signature"
 fi
 ```
-
