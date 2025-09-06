@@ -40,24 +40,38 @@ fi
 ```bash
 #!/bin/bash
 
-FILE=$1
-TXID=c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214
-ADDR=Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg
-SIGN=$(cat $FILE)
-
-ret=$(echo $TXID | mnp --tx-proof --address $ADDR --signature $SIGN)
-if [ $? -eq 0 ]; then
-    echo "valid signature"
-else
-    echo "invalid signature"
+# Check if the signature file is provided
+if [ -z "$1" ]; then
+    echo "Error: No signature file provided."
+    echo "Usage: $0 <signature_file>"
     exit 1
 fi
 
-confirmation=$(echo $ret | cut -d$' ' -f1)
-received=$(echo $ret | cut -d$' ' -f2)
+# Check if the signature file exists
+if [ ! -f "$1" ]; then
+    echo "Error: Signature file '$1' does not exist."
+    exit 1
+fi
 
-echo "confirmation : $confirmation"
+FILE=$1
+TXID=c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214
+ADDR=Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg
+SIGN=$(cat "$FILE")
+PICO=1000000000000
+
+ret=$(echo "$TXID" | mnp --tx-proof --address "$ADDR" --signature "$SIGN")
+if [ $? -eq 0 ]; then
+    echo "Valid signature"
+else
+    echo "Invalid signature"
+    exit 1
+fi
+
+confirmation=$(echo "$ret" | cut -d$'\t' -f1)
+received=$(echo "$ret" | cut -d$'\t' -f2)
+
+echo "Confirmation: $confirmation"
 echo -e "$received \033[38;2;76;76;76mpicoX\033[38;2;255;102;0mM\033[38;2;76;76;76mR\033[0m"
-echo $received | awk '{ printf "%.12f \033[38;2;76;76;76mX\033[38;2;255;102;0mM\033[38;2;76;76;76mR\033[0m\n", $1 / 1000000000000 }'
+echo "$received" | awk -v PICO="$PICO" '{ printf "%.12f \033[38;2;76;76;76mX\033[38;2;255;102;0mM\033[38;2;76;76;76mR\033[0m\n", $1 / PICO }'
 exit 0
 ```
