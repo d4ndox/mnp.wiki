@@ -26,6 +26,7 @@ echo c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214 | mnp --tx
 ```
 Returns amount and confirmation
 
+You can also test for the return value of mnp. 
 ```bash
 if [ $? -eq 0 ]; then
     echo "valid signature"
