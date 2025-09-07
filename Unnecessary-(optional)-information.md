@@ -44,19 +44,20 @@ Usage: mnp [OPTION] [TXID]
            check spend proof. SIGNATURE is required.
 
   --tx-proof
-           check transaction proof. SIGNATURE and ADDRESS is required.
+           check transaction proof.
+           SIGNATURE and ADDRESS is required.
 
   --signature [SIGNATURE]
-           signature is required by --tx-proof or --spend-proof.
+           required by --tx-proof or --spend-proof.
 
   --address [ADDRESS]
-           receiving address is required by --tx-proof.
+           required by --tx-proof.
 
   --message [MESSAGE]
            optinal used by --tx-proof or --spend-proof.
 
   ########################################################
-
+ 
   --init
            create workdir for usage.
 
