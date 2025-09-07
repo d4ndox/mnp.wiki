@@ -9,7 +9,9 @@ Returns : **true** OR **false**
 
 You can also test for the return value of mnp. (pipe the output to /dev/null)
 ```bash
-mnp --spend-proof --message "test" --signature $(cat monero_spend_proof) echo echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --spend-proof --signature $(cat monero_spend_proof_message) | mnp --spend-proof --signature $(cat monero_spend_proof) > /dev/null
+mnp --spend-proof --message "test" --signature $(cat monero_spend_proof_message) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
+# OR
+echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --spend-proof --signature $(cat monero_spend_proof_message)
 if [ $? -eq 0 ]; then
     echo "valid signature"
 else
