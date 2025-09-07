@@ -1,9 +1,9 @@
 ## Check Spend Proof
 
 ```bash
-mnp --spend-proof --signature $(cat monero_spend_proof) 11ed34037e69d7f3b17803c836b467f439f02463d47612a8685d3bfd0efbc6e9
+mnp --spend-proof --signature $(cat monero_spend_proof) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
 # OR 
-echo 11ed34037e69d7f3b17803c836b467f439f02463d47612a8685d3bfd0efbc6e9 | mnp --spend-proof --signature $(cat monero_spend_proof)
+echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --spend-proof --signature $(cat monero_spend_proof)
 ```
 Returns : **true** OR **false**
 
