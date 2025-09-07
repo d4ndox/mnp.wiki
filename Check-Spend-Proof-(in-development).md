@@ -22,9 +22,9 @@ fi
 ## Check Tx Proof
 
 ```bash
-mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg --signature $(cat monero_tx_proof) c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214
+mnp --tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
 #OR
-echo c6b256333295de891ac9768e637706f4c345775d543cff2e7ccc900b3929f214 | mnp --tx-proof --address Bcwr43fNrww2WqcbB58juxbJCra47TyMaEsteVXTsYWCZLgzPTx4nVqgvj9PznzETxZ7TNxNyRbuVh3wowv58gz4BM3CCEg --signature $(cat monero_tx_proof)
+echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof)
 ```
 Returns : **confirmation** AND **_received_ amount**
 
