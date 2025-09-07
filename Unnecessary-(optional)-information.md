@@ -41,19 +41,19 @@ Usage: mnp [OPTION] [TXID]
   ########################################################
 
   --spend-proof
-           check spend proof. --signature required.
+           check spend proof. SIGNATURE is required.
 
   --tx-proof
-           check transaction proof. --signature and --address required.
+           check transaction proof. SIGNATURE and ADDRESS is required.
 
   --signature [SIGNATURE]
-           signature used by --tx-proof or --spend-proof.
-
-  --message [MESSAGE]
-           message used by --tx-proof or --spend-proof.
+           signature is required by --tx-proof or --spend-proof.
 
   --address [ADDRESS]
-           receiving address used by --tx-proof.
+           receiving address is required by --tx-proof.
+
+  --message [MESSAGE]
+           optinal used by --tx-proof or --spend-proof.
 
   ########################################################
 
