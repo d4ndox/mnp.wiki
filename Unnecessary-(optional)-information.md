@@ -35,6 +35,11 @@ Usage: mnp [OPTION] [TXID]
            2, confirmed
            3, unlocked
 
+  --confirmation [n]
+           amount of blocks needed to confirm transaction.
+
+  ########################################################
+
   --spend-proof
            check spend proof. --signature required.
 
@@ -42,16 +47,15 @@ Usage: mnp [OPTION] [TXID]
            check transaction proof. --signature and --address required.
 
   --signature [SIGNATURE]
-           signature used by tx-proof or spend-proof.
+           signature used by --tx-proof or --spend-proof.
 
   --message [MESSAGE]
-           message used by tx-proof or spend-proof.
+           message used by --tx-proof or --spend-proof.
 
-  --address [RECEIVEING ADDRESS]
+  --address [ADDRESS]
            receiving address used by --tx-proof.
 
-  --confirmation [n]
-           amount of blocks needed to confirm transaction.
+  ########################################################
 
   --init
            create workdir for usage.
