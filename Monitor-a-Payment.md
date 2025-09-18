@@ -17,7 +17,7 @@ read_pipe() {
         # Handle timeout - write to syslog and exit
         echo "Timeout occurred while reading from $file" >&2
         logger "Timeout occurred while reading from $file"
-        #exit 1
+        exit 1
     fi
 
     echo "Received from $file: $amount"
