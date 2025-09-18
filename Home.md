@@ -5,16 +5,17 @@ Monero named pipes (mnp) is a lightweight wallet designed to monitor incoming pa
 
 ```bash
 /tmp/mywallet/
-
-transactions
- ├── txid_1
- │   └── "subaddress_1"
- │   └── "subaddress_2"
- │   └── "subaddress_3"
- ├── txid_2
- │   └── "subaddress_4"
- └── txid_3
-     └── "paymentId_1"
+├── balance
+├── bc_height
+└── transactions
+    ├── txid_1
+    │   └── "subaddress_1"
+    │   └── "subaddress_2"
+    │   └── "subaddress_3"
+    ├── txid_2
+    │   └── "subaddress_4"
+    └── txid_3
+        └── "paymentId_1"
 ```
 It enables users to control and track incoming payments through command-line tools.
 
