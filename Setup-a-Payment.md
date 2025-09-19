@@ -22,7 +22,7 @@ $ mnp-payment --list
 $ mnp-payment --subaddr 1
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
-This command selects the subaddress at index 1 for receiving payments.
+Returns the subaddress at index 1.
 
 ### Add an Amount:
 ```bash
