@@ -2,14 +2,13 @@ To set up a payment using mnp-payment, you have several options based on your sp
 
 ## 1. Simple Transfer (No Payment ID):
 
-This is the recommended way to set up a payment.
+This is the recommended way to set up a payment for enhanced privacy.
 
 ### Create a New Subaddress:
 ```bash
 $ mnp-payment --newaddr
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
-This command generates a new Monero subaddress for enhanced privacy.
 
 ### List All Subaddresses:
 ```bash
@@ -17,7 +16,6 @@ $ mnp-payment --list
 0 "A13iyF9bN7ReDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhSwjahXd"
 1 "Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB"
 ```
-This command lists all subaddresses, including the primary address (index 0).
 
 ### Select a Specific Subaddress:
 ```bash
@@ -33,7 +31,7 @@ $ mnp-payment --newadd --amount 65000
 $ mnp-payment --subaddr 1 --amount 650000
 monero:Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB?tx_amount=0.000000650000
 ```
-This command prepares a payment with the specified amount and returns a Monero URI string.
+Returns a Monero URI string.
 
 ## 2. Including a Payment ID (For Matching Orders):
 For scenarios requiring order matching, such as retail transactions or invoicing, use a Payment ID. This is often required for tax regulations and invoice numbering.
@@ -46,7 +44,7 @@ $ mypaymentId=$(openssl rand -hex 8)
 $ echo $mypaymentId
 e02c381aa2227436
 ```
-This command generates a random 16-hex character payment ID.
+Returns a random 16-hex character payment ID.
 
 ### **Create an Integrated Address:**
 Use the generated payment ID to create an integrated address, combining it with your primary address:
@@ -55,7 +53,7 @@ Use the generated payment ID to create an integrated address, combining it with 
 $ echo $mypaymentId | mnp-payment
 AAkPz3y5yNweDPWW7FZoqd1 ... 5kqxkfnou78gMMeg
 ```
-This command generates an integrated address with the provided payment ID, enabling efficient tracking of payments.
+Returns an integrated address with the provided payment ID, enabling efficient tracking of payments.
 
 #### **Add an Amount (Optional):**
 If a specific amount needs to be included in the payment, you can do so using the **```--amount```** option:
@@ -63,7 +61,7 @@ If a specific amount needs to be included in the payment, you can do so using th
  $ echo $mypayment | mnp-payment --amount 50000
 monero:AAkPz3y5yNweDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhfT5kqxkfnou78gMMeg?tx_amount=0.000000050000
 ```
-This command sets the payment amount and returns a Monero URI string for inclusion in invoices or payment requests.
+Returns a Monero URI string.
 
 ## 3. Create a QR-Code (For Customer Convenience):
 To facilitate easy payment by customers using mobile Monero wallets, you can generate a QR code from the payment URI.
