@@ -64,6 +64,25 @@ inotifywait -m -e close_write "$FILE" --format '%w %e %f' | while read path acti
 done
 ```
 
+## Monitor /tmp/wallet/txid
+
+```bash
+#!/bin/bash
+
+TX="/tmp/mywallet/transactions"
+FIFO="/tmp/mywallet/txid"
+
+echo "Waiting for incoming transaction in $FIFO ..."
+
+while true; do
+    if read -r txid address <"$FIFO"; then
+        piconero=$(cat "$TX/$txid/$address")
+        x=$(echo $piconero 1000000000000 | awk '{ printf "%.12f\n", $1 / $2 }')
+        echo "Received $x XMR"
+    fi
+done
+```
+
 ## Monitor /tmp/wallet/double_spend_alert
 
 ```bash
