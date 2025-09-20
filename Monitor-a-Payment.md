@@ -63,3 +63,19 @@ inotifywait -m -e close_write "$FILE" --format '%w %e %f' | while read path acti
         echo "$balance_monero"
 done
 ```
+
+## Monitor /tmp/wallet/double_spend_alert
+
+```bash
+#!/bin/bash
+
+FIFO="/tmp/mywallet/double_spend_alert"
+
+echo "Waiting for alert in $FIFO ..."
+
+while true; do
+    if read -r line <"$FIFO"; then
+        echo "Alert at: $line"
+    fi
+done
+```
