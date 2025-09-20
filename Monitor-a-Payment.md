@@ -74,8 +74,8 @@ FIFO="/tmp/mywallet/double_spend_alert"
 echo "Waiting for alert in $FIFO ..."
 
 while true; do
-    if read -r line <"$FIFO"; then
-        echo "Alert at: $line"
+    if read -r txid address <"$FIFO"; then
+        echo "Alert at: $txid $address"
     fi
 done
 ```
