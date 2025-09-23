@@ -50,3 +50,8 @@ detach=1
 # Prompt for Password
 # prompt-for-password=1
 ```
+
+# ENV Variables (OPTIONAL)
+```bash
+export MNP_POLL_INTERVAL=5
+```
