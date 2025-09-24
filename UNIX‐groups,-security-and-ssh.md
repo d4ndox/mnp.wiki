@@ -92,7 +92,7 @@ done
 ## ssh tunnel (autossh)
 ```bash
 
-# or change existing user shell
+# Change existing user shell on Wallet-Host
 sudo usermod -s /usr/sbin/nologin mnp
 
 +----------------+                           +----------------------+
