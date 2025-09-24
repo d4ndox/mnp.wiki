@@ -105,7 +105,7 @@ sudo usermod -s /usr/sbin/nologin mnp
 |  +---------+   |                           |  +----------------+  |
 |                |                           |   (bind 127.0.0.1)   |
 +----------------+                           +----------------------+
-
+```
 Legend:
  - On the Webserver, `mnp` always connects to `127.0.0.1:18083` locally.
  - `autossh/ssh` forwards this local port through an encrypted SSH tunnel.
@@ -113,8 +113,6 @@ Legend:
    is listening with `--rpc-login user:pass`.
  - The RPC port is bound only to localhost (`127.0.0.1`) on the Wallet-Host,
    so it is **not exposed to the outside network**.
-
-```
 
 ## Man in the Middle Attack
 
