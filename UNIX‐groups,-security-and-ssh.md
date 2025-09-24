@@ -114,6 +114,16 @@ Legend:
  - The RPC port is bound only to localhost (`127.0.0.1`) on the Wallet-Host,
    so it is **not exposed to the outside network**.
 
+
+## sshfs 
+Why sshfs does **not** work for named pipes between hosts?
+
+A FIFO (named pipe) is a kernel object that provides inter-process communication (IPC) only within a single operating system kernel.
+
+When you create a FIFO with mkfifo on one machine, processes on that same machine can open the pipe for reading/writing, and the kernel synchronizes the data flow. But if you mount a remote directory with sshfs, what you see on the client is just the directory entry for the FIFO. The pipe semantics are not transferred across the network. On the client side, the kernel does not know about the remote kernel’s FIFO; it only sees an empty placeholder file.
+
+So: the FIFO mechanism is purely local to each host’s kernel.
+
 ## Man in the Middle Attack
 
 ### Sign a payment
