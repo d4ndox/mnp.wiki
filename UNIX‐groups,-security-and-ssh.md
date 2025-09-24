@@ -89,6 +89,30 @@ while true; do
 done
 ```
 
+## ssh tunnel (autossh)
+
+```bash
++----------------+                           +----------------------+
+|                |     Encrypted SSH         |                      |
+|   Webserver    |==========================>|     Wallet-Host      |
+|                |   Tunnel (autossh/ssh)    |                      |
+|  +---------+   |                           |  +----------------+  |
+|  |   mnp   |---|--> localhost:18083 ------>|->| monero-wallet- |  |
+|  | (client)|   |   (forwarded port)        |  |      rpc       |  |
+|  +---------+   |                           |  +----------------+  |
+|                |                           |   (bind 127.0.0.1)   |
++----------------+                           +----------------------+
+
+Legend:
+ - On the Webserver, `mnp` always connects to `127.0.0.1:18083` locally.
+ - `autossh/ssh` forwards this local port through an encrypted SSH tunnel.
+ - On the Wallet-Host it reaches `127.0.0.1:18083`, where `monero-wallet-rpc`
+   is listening with `--rpc-login user:pass`.
+ - The RPC port is bound only to localhost (`127.0.0.1`) on the Wallet-Host,
+   so it is **not exposed to the outside network**.
+
+```
+
 ## Man in the Middle Attack
 
 ### Sign a payment
