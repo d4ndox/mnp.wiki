@@ -90,8 +90,11 @@ done
 ```
 
 ## ssh tunnel (autossh)
-
 ```bash
+
+# or change existing user shell
+sudo usermod -s /usr/sbin/nologin mnp
+
 +----------------+                           +----------------------+
 |                |     Encrypted SSH         |                      |
 |   Webserver    |==========================>|     Wallet-Host      |
