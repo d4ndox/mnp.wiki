@@ -162,6 +162,19 @@ notify-at=/usr/local/bin/notify_mnp_confirmation.sh %s
 ```
 Whenever monero-wallet-rpc triggers a notify event, this script will run and forward the TXID confirmation to the webserver.
 
+### Security best practices
+
+The SSH key mnp_notify_id_ed25519 should be a dedicated key.
+On the webserver, restrict it in ~/.ssh/authorized_keys with a forced command, e.g.:
+```bash
+command="/usr/local/bin/mnp-confirmation-wrapper.sh",no-pty,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... notify-key
+```
+→ This ensures that the key can only be used to run your wrapper script (and not arbitrary commands).
+
+The mnp-web user on the webserver should have no extra privileges.
+
+The local logfile /var/log/mnp_notify.log on the wallet host helps with debugging.
+
 ## sshfs 
 Why sshfs does **not** work for named pipes between hosts?
 
