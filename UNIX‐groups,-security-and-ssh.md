@@ -114,6 +114,49 @@ Legend:
  - The RPC port is bound only to localhost (`127.0.0.1`) on the Wallet-Host,
    so it is **not exposed to the outside network**.
 
+### hook-script to launch mnp from monero-wallet-rpc
+```bash 
+#!/usr/bin/env bash
+#
+# notify_mnp_confirmation.sh
+#
+# This script is called by monero-wallet-rpc via --notify-at.
+# Argument: %s = TXID (transaction hash)
+#
+# It connects to the webserver via SSH and executes
+# `mnp --confirmation <TXID>` remotely.
+
+set -euo pipefail
+
+# Argument from monero-wallet-rpc
+TXID="$1"
+
+# SSH connection details
+WEB_USER="mnp-web"
+WEB_HOST="web.example.com"
+SSH_KEY="/var/lib/mnp_keys/mnp_notify_id_ed25519"
+
+# Path to mnp binary on the webserver (adjust if necessary)
+MNP_BIN="/usr/local/bin/mnp"
+
+# Local log file on the wallet host
+LOGFILE="/var/log/mnp_notify.log"
+
+# Command to execute remotely
+REMOTE_CMD="$MNP_BIN --confirmation $TXID"
+
+# Run and log the result
+{
+  echo "[$(date --iso-8601=seconds)] Sending confirmation for TXID=$TXID to ${WEB_USER}@${WEB_HOST}"
+  ssh -i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+      "${WEB_USER}@${WEB_HOST}" "$REMOTE_CMD"
+  RC=$?
+  echo "[$(date --iso-8601=seconds)] Result code: $RC"
+} >> "$LOGFILE" 2>&1
+```
+Usage with monero-wallet-rpc
+
+In your monero-wallet-rpc.cfg, add the following line (see also the config-file section in your wiki):
 
 ## sshfs 
 Why sshfs does **not** work for named pipes between hosts?
