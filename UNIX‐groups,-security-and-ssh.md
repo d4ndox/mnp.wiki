@@ -124,7 +124,7 @@ Legend:
 # Argument: %s = TXID (transaction hash)
 #
 # It connects to the webserver via SSH and executes
-# `mnp --confirmation <TXID>` remotely.
+# `mnp --confirmation n <TXID>` remotely.
 
 set -euo pipefail
 
@@ -143,7 +143,7 @@ MNP_BIN="/usr/local/bin/mnp"
 LOGFILE="/var/log/mnp_notify.log"
 
 # Command to execute remotely
-REMOTE_CMD="$MNP_BIN --confirmation $TXID"
+REMOTE_CMD="$MNP_BIN --confirmation 5 $TXID"
 
 # Run and log the result
 {
