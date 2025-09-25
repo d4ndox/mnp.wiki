@@ -157,6 +157,10 @@ REMOTE_CMD="$MNP_BIN --confirmation $TXID"
 Usage with monero-wallet-rpc
 
 In your monero-wallet-rpc.cfg, add the following line (see also the config-file section in your wiki):
+```bash
+notify-at=/usr/local/bin/notify_mnp_confirmation.sh %s
+```
+Whenever monero-wallet-rpc triggers a notify event, this script will run and forward the TXID confirmation to the webserver.
 
 ## sshfs 
 Why sshfs does **not** work for named pipes between hosts?
