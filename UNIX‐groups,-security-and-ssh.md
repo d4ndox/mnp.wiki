@@ -174,7 +174,9 @@ command="/usr/local/bin/mnp-confirmation-wrapper.sh",no-pty,no-agent-forwarding,
 The mnp-web user on the webserver should have no extra privileges.
 
 The local logfile /var/log/mnp_notify.log on the wallet host helps with debugging.
-secure mnp-confirmation-wrapper.sh implementation you can drop onto your webserver.
+
+### secure mnp-confirmation-wrapper.sh implementation 
+You can drop onto your webserver.
 This script is meant to be used as a forced command in authorized_keys, so the dedicated SSH key can only trigger mnp --confirmation <TXID>.
 ```bash
 #!/usr/bin/env bash
