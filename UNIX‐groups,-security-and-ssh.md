@@ -174,6 +174,62 @@ command="/usr/local/bin/mnp-confirmation-wrapper.sh",no-pty,no-agent-forwarding,
 The mnp-web user on the webserver should have no extra privileges.
 
 The local logfile /var/log/mnp_notify.log on the wallet host helps with debugging.
+secure mnp-confirmation-wrapper.sh implementation you can drop onto your webserver.
+This script is meant to be used as a forced command in authorized_keys, so the dedicated SSH key can only trigger mnp --confirmation <TXID>.
+```bash
+#!/usr/bin/env bash
+#
+# mnp-confirmation-wrapper.sh
+#
+# Forced-command wrapper for mnp confirmation requests.
+# This is called automatically by sshd when the notify SSH key is used.
+#
+# It validates the input TXID and executes `mnp --confirmation <TXID>` safely.
+
+set -euo pipefail
+
+LOGFILE="/var/log/mnp_confirmation_wrapper.log"
+MNP_BIN="/usr/local/bin/mnp"
+
+# Read all arguments passed by sshd (forced command may still receive them)
+TXID="${SSH_ORIGINAL_COMMAND##* }"  # extract last token if present
+
+# If no TXID is passed via SSH_ORIGINAL_COMMAND, try stdin (optional)
+if [[ -z "$TXID" ]] && [[ ! -t 0 ]]; then
+  read -r TXID
+fi
+
+# Validate TXID format (64 hex chars)
+if [[ ! "$TXID" =~ ^[0-9a-fA-F]{64}$ ]]; then
+  echo "Invalid TXID: $TXID" >&2
+  echo "[$(date --iso-8601=seconds)] Invalid TXID attempt: $TXID from $SSH_CONNECTION" >> "$LOGFILE"
+  exit 1
+fi
+
+{
+  echo "[$(date --iso-8601=seconds)] Received TXID=$TXID from $SSH_CONNECTION"
+  echo "Executing: $MNP_BIN --confirmation $TXID"
+} >> "$LOGFILE"
+
+# Run mnp --confirmation securely
+exec "$MNP_BIN" --confirmation 5 "$TXID"
+```
+
+#### Setting up authorized_keys
+
+In ~mnp-web/.ssh/authorized_keys on your webserver, use a forced command entry pointing to this wrapper:
+
+```bash 
+command="/usr/local/bin/mnp-confirmation-wrapper.sh",no-pty,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... notify-key
+```
+
+This ensures:
+
+When the notify SSH key is used, it always runs this wrapper script.
+
+No interactive shell is granted.
+
+The key cannot be used to run arbitrary commands.
 
 ## sshfs 
 Why sshfs does **not** work for named pipes between hosts?
