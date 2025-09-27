@@ -147,7 +147,7 @@ Legend:
 ```bash 
 #!/usr/bin/env bash
 #
-# notify_mnp_confirmation.sh
+# notify_mnp.sh
 #
 # This script is called by monero-wallet-rpc via --notify-at.
 # Argument: %s = TXID (transaction hash)
@@ -187,7 +187,7 @@ Usage with monero-wallet-rpc
 
 In your monero-wallet-rpc.cfg, add the following line (see also the config-file section in your wiki):
 ```bash
-notify-at=/usr/local/bin/notify_mnp_confirmation.sh %s
+notify-at=/usr/local/bin/notify_mnp.sh %s
 ```
 Whenever monero-wallet-rpc triggers a notify event, this script will run and forward the TXID confirmation to the webserver.
 
@@ -196,7 +196,7 @@ Whenever monero-wallet-rpc triggers a notify event, this script will run and for
 The SSH key mnp_notify_id_ed25519 should be a dedicated key.
 On the webserver, restrict it in ~/.ssh/authorized_keys with a forced command, e.g.:
 ```bash
-command="/usr/local/bin/mnp-confirmation-wrapper.sh",no-pty,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... notify-key
+command="/usr/local/bin/mnp-wrapper.sh",no-pty,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... notify-key
 ```
 → This ensures that the key can only be used to run your wrapper script (and not arbitrary commands).
 
@@ -204,13 +204,13 @@ The mnp-web user on the webserver should have no extra privileges.
 
 The local logfile /var/log/mnp_notify.log on the wallet host helps with debugging.
 
-### secure mnp-confirmation-wrapper.sh implementation 
+### secure mnp-wrapper.sh implementation 
 You can drop onto your webserver.
 This script is meant to be used as a forced command in authorized_keys, so the dedicated SSH key can only trigger mnp --confirmation <TXID>.
 ```bash
 #!/usr/bin/env bash
 #
-# mnp-confirmation-wrapper.sh
+# mnp-wrapper.sh
 #
 # Forced-command wrapper for mnp confirmation requests.
 # This is called automatically by sshd when the notify SSH key is used.
@@ -219,7 +219,7 @@ This script is meant to be used as a forced command in authorized_keys, so the d
 
 set -euo pipefail
 
-LOGFILE="/var/log/mnp_confirmation_wrapper.log"
+LOGFILE="/var/log/mnp_wrapper.log"
 MNP_BIN="/usr/local/bin/mnp"
 
 # Read all arguments passed by sshd (forced command may still receive them)
@@ -251,7 +251,7 @@ exec "$MNP_BIN" --confirmation 5 "$TXID"
 In ~mnp-web/.ssh/authorized_keys on your webserver, use a forced command entry pointing to this wrapper:
 
 ```bash 
-command="/usr/local/bin/mnp-confirmation-wrapper.sh",no-pty,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... notify-key
+command="/usr/local/bin/mnp-wrapper.sh",no-pty,no-agent-forwarding,no-X11-forwarding ssh-ed25519 AAAA... notify-key
 ```
 
 This ensures:
