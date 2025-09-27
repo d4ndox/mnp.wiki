@@ -8,7 +8,7 @@ Monero named pipes (mnp) is a lightweight wallet designed to monitor incoming pa
 ├── balance
 ├── bc_height
 ├── "double_spend_alert"
-└── transactions
+├── transactions
 |   ├── txid_1
 |   │   └── "subaddress_1"
 |   │   └── "subaddress_2"
