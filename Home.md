@@ -32,7 +32,7 @@ Monero Named Pipes uses the »monero-wallet-rpc« API to communicate with the Mo
 +----+----+             +-------------------+              +--+--+
      |                  |                                     |
      v                  |  +-------------+                    v
-   +-+-+                |  |             |                 +mywallet
+   +-+-+                |  |             |                 +/tmp/mywallet
    |   |                +->+  My wallet  |                 |
    +-+-+                   |             |                 +-+balance
      |                     +-------------+                 |
