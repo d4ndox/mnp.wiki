@@ -90,6 +90,24 @@ done
 ```
 
 ## ssh tunnel (autossh)
+When using autossh, the POS/Webserver does not connect to monero-wallet-rpc directly over the network.
+Instead, it first establishes a persistent encrypted tunnel to the Wallet-Host.
+
+Once the tunnel is active:
+
+1. mnp-payment and mnpd run on the POS/Webserver as usual.
+
+2. They send their requests to localhost:18083, which is forwarded securely to the Wallet-Host.
+
+3. On the Wallet-Host, a hook script can be used to start mnp (if it isn’t running yet) whenever a new request arrives.
+
+This approach has three main benefits:
+
+- Security: RPC is never exposed to the public network.
+
+- Automation: The hook script can automatically manage mnp’s lifecycle (start/stop).
+
+- Resilience: With autossh, the tunnel is re-established automatically if the connection drops.
 ```bash
 sudo usermod -s /usr/sbin/nologin mnp
 
