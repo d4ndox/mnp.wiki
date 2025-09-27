@@ -143,7 +143,7 @@ Legend:
  - The RPC port is bound only to localhost (`127.0.0.1`) on the Wallet-Host,
    so it is **not exposed to the outside network**.
 
-### Security best practices 0
+### Security best practices 0 (Wallet Host)
 
 **Security Note:**  
 An SSH tunnel by itself **does not grant a shell** on the wallet host.  
@@ -207,7 +207,7 @@ notify-at=/usr/local/bin/notify_mnp.sh %s
 ```
 Whenever monero-wallet-rpc triggers a notify event, this script will run and forward the TXID confirmation to the webserver.
 
-### Security best practices
+### Security best practices 1 (Web Host)
 
 The SSH key mnp_notify_id_ed25519 should be a dedicated key.
 On the webserver, restrict it in ~/.ssh/authorized_keys with a forced command, e.g.:
