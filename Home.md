@@ -21,6 +21,29 @@ Monero named pipes (mnp) is a lightweight wallet designed to monitor incoming pa
 ```
 It enables users to control and track incoming payments through command-line tools.
 
+## Intern
+```bash
++---------+             +-------------------+              +-----+
+|         | +---------> |                   | +----------> |     |
+| monerod | 18081/18082 | monero wallet rpc |  18083 rpc   | mnp |
+|         | <---------+ |                   | <----------+ |     |
++----+----+             +-------------------+              +--+--+
+     |                  |                                     |
+     v                  |  +-------------+                    v
+   +-+-+                |  |             |                 +mywallet
+   |   |                +->+  My wallet  |                 |
+   +-+-+                   |             |                 +-+balance
+     |                     +-------------+                 |
+   +-+-+                                                   +-+transactions
+   |   |                                                   | |
+   +-+-+                                                   | +-+txid1
+     |                                                     |   |
+                                                           |   +-+paymentID1
+ Blockchain                                                |
+                                                           ...
+
+```
+
 ## Information
 
 Licence: »MIT«
