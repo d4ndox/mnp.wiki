@@ -143,6 +143,22 @@ Legend:
  - The RPC port is bound only to localhost (`127.0.0.1`) on the Wallet-Host,
    so it is **not exposed to the outside network**.
 
+### Security best practices 0
+
+**Security Note:**  
+An SSH tunnel by itself **does not grant a shell** on the wallet host.  
+When started with `ssh -N -L ...` (or via `autossh`), it only forwards ports and does **not** run any commands or open a terminal.  
+ 
+To prevent accidental shell access entirely, configure the `mnp` user with `/usr/sbin/nologin` and restrict the SSH key in  
+`~/.ssh/authorized_keys` to **port forwarding only**, for example:
+ 
+```bash
+command="echo 'Port forwarding only'; exit 1",no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAAC3...
+```
+
+This way, even if someone tries to open a shell with that key, the connection will be refused.  
+You still need a valid private key on the POS/Webserver to establish the tunnel, so protect it with a strong passphrase.
+
 ### hook-script to launch mnp from monero-wallet-rpc
 ```bash 
 #!/usr/bin/env bash
