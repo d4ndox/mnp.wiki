@@ -22,6 +22,8 @@ Monero named pipes (mnp) is a lightweight wallet designed to monitor incoming pa
 It enables users to control and track incoming payments through command-line tools.
 
 ## Intern
+Monero Named Pipes uses the »monero-wallet-rpc« API to communicate with the Monero wallet. 
+
 ```bash
 +---------+             +-------------------+              +-----+
 |         | +---------> |                   | +----------> |     |
@@ -41,8 +43,12 @@ It enables users to control and track incoming payments through command-line too
                                                            |   +-+paymentID1
  Blockchain                                                |
                                                            ...
-
 ```
+
+
+1. monerod. Keeps the blockchain in sync,
+2. monero-wallet-rpc. Listens on rpc port and takes care of your wallet,
+3. mnp-payment or mnp talk to monero_wallet_rpc.
 
 ## Information
 
