@@ -91,19 +91,30 @@ done
 
 ## ssh tunnel (autossh)
 ```bash
-
-# Change existing user shell on Wallet-Host
 sudo usermod -s /usr/sbin/nologin mnp
 
 +----------------+                           +----------------------+
 |                |     Encrypted SSH         |                      |
-|   Webserver    |==========================>|     Wallet-Host      |
-|                |   Tunnel (autossh/ssh)    |                      |
+|   Webserver/   |==========================>|     Wallet-Host      |
+|      POS       |   Tunnel (autossh/ssh)    |                      |
 |  +---------+   |                           |  +----------------+  |
-|  |   mnp   |---|--> localhost:18083 ------>|->| monero-wallet- |  |
-|  | (client)|   |   (forwarded port)        |  |      rpc       |  |
-|  +---------+   |                           |  +----------------+  |
-|                |                           |   (bind 127.0.0.1)   |
+|  |   mnp-  |---|--> localhost:18083 ------>|->| monero-wallet- |  |
+|  | payment |   |   (forwarded port)        |  |      rpc       |  |
+|  +---------+   |                           |  | bind 127.0.0.1 |  |
+|  +---------+   |                           |  |                |  |
+|  |   mnpd  |---|--> localhost:18083 ------>|->|                |  |
+|  |  daemon |   |   (forwarded port)        |  |                |  |
+|  +---------+   |                           |  |                |  |
+|  +---------+   |                           |  |                |  |
+|  |   mnp   |---|--> localhost:18083 ------>|->|                |  |
+|  | (client)|   |   (forwarded port)        |  |                |  |
+|  +----+----+   |                           |  +--------+-------+  |
+|       | launch |                           | tx-notify |          |
+|  +----^-----+  |                           |     +-----+------+   |
+|  |  mnp-    |<-|<------webserver:20-----<--|-----| hook       |   |
+|  | wrappper |  |    using dedicated key    |     | notify-mnp |   |
+|  +----------+  |          (ssh)            |     +------------+   |
+|                |                           |                      |
 +----------------+                           +----------------------+
 ```
 Legend:
