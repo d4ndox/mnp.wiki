@@ -1,7 +1,12 @@
 # How to build mnp
 
-'libcurl' is required to build mnp. `apt-get install libcurl4` and `sudo apt install libcurl4-openssl-dev` 
-'cmake' is required to build mnp. `apt-get install libcurl4`
+'libcurl' and cmake is required to build mnp. 
+
+```bash
+sudo apt-get install libcurl4
+sudo apt-get install libcurl4-openssl-dev
+sudo pt-get install cmake
+```
 
 ```bash
 $ cd mnp
