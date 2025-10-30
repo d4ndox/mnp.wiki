@@ -5,7 +5,7 @@
 ```bash
 sudo apt-get install libcurl4
 sudo apt-get install libcurl4-openssl-dev
-sudo pt-get install cmake
+sudo apt-get install cmake
 ```
 
 ```bash
