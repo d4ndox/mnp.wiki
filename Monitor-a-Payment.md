@@ -98,3 +98,20 @@ while true; do
     fi
 done
 ```
+
+## Monitor /tmp/mywallet/rpc_connection_alert
+
+```bash
+#!/bin/bash
+
+FIFO="/tmp/mywallet/rpc_connection_alert"
+FALLBACK_IP="192.168.1.202"
+MNP="/usr/local/bin/mnp"
+
+while true; do
+    if read -r txid < "$FIFO"; then
+        [ -z "$txid" ] && continue
+        $MNP --retry --rpc_host "$FALLBACK_IP" --notify-at 1 "$txid"
+    fi
+done
+```
