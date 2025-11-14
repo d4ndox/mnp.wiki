@@ -99,12 +99,12 @@ while true; do
 done
 ```
 
-## Monitor /tmp/mywallet/rpc_connection_alert
+## Monitor /tmp/wallet/rpc_connection_alert
 
 ```bash
 #!/bin/bash
 
-FIFO="/tmp/wallet/rpc_connection_alert"
+FIFO="/tmp/mywallet/rpc_connection_alert"
 FALLBACK_IP="192.168.1.202"
 MNP="/usr/local/bin/mnp"
 
