@@ -110,7 +110,6 @@ MNP="/usr/local/bin/mnp"
 
 while true; do
     if read -r txid < "$FIFO"; then
-        [ -z "$txid" ] && continue
         $MNP --retry --rpc_host "$FALLBACK_IP" --notify-at 1 "$txid"
     fi
 done
