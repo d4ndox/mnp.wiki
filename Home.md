@@ -56,17 +56,4 @@ Monero Named Pipes uses the »monero-wallet-rpc« API to communicate with the Mo
 Licence: »MIT«
 
 Author: »Unknown« (d4ndo)
-
-```bash
-
-     __
-w  c(..)o     (
- \__(-)     __)
-     /\    (
-    /(_)___)
-   w /|
-    | \
-   m  m | Monero Named Pipes.
-```
-
 mnp is a hobby project. Fun has the highest priority.
