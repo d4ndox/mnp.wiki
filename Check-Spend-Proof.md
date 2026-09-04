@@ -1,17 +1,17 @@
 ## Check Spend Proof
 
 ```bash
-mnp --spend-proof --signature $(cat monero_spend_proof) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
+mnp spend-proof --signature $(cat monero_spend_proof) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
 # OR 
-echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --spend-proof --signature $(cat monero_spend_proof)
+echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp spend-proof --signature $(cat monero_spend_proof)
 ```
 Returns : **true** OR **false**
 
 You can also test for the return value of mnp. (pipe the output to /dev/null)
 ```bash
-mnp --spend-proof --message "test" --signature $(cat monero_spend_proof_message) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
+mnp spend-proof --message "test" --signature $(cat monero_spend_proof_message) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
 # OR
-echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --spend-proof --signature $(cat monero_spend_proof)
+echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp spend-proof --signature $(cat monero_spend_proof)
 if [ $? -eq 0 ]; then
     echo "valid signature"
 else
@@ -22,9 +22,9 @@ fi
 ## Check Tx Proof
 
 ```bash
-mnp --tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
+mnp tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof) 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3
 #OR
-echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp --tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof)
+echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof)
 ```
 Returns : **confirmation** AND **_received_ amount**
 
@@ -61,7 +61,7 @@ ADDR=7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2u
 SIGN=$(cat "$FILE")
 PICO=1000000000000
 
-ret=$(echo "$TXID" | mnp --tx-proof --address "$ADDR" --signature "$SIGN")
+ret=$(echo "$TXID" | mnp tx-proof --address "$ADDR" --signature "$SIGN")
 if [ $? -eq 0 ]; then
     echo "Valid signature"
 else
