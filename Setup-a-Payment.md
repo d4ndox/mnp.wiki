@@ -1,4 +1,4 @@
-To set up a payment using mnp-payment, you have several options based on your specific requirements:
+To set up a payment using mnp, you have several options based on your specific requirements:
 
 ## 1. Simple Transfer (No Payment ID):
 
@@ -6,29 +6,29 @@ This is the recommended way to set up a payment for enhanced privacy.
 
 ### Create a New Subaddress:
 ```bash
-$ mnp-payment --newaddr
+$ mnp payment new
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
 
 ### List All Subaddresses:
 ```bash
-$ mnp-payment --list
+$ mnp payment list
 0 "A13iyF9bN7ReDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhSwjahXd"
 1 "Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB"
 ```
 
 ### Select a Specific Subaddress:
 ```bash
-$ mnp-payment --subaddr 1
+$ mnp payment subaddr 1
 Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB
 ```
 Returns the subaddress at index 1.
 
 ### Add an Amount:
 ```bash
-$ mnp-payment --newadd --amount 65000
+$ mnp payment new --amount 65000
 # OR 
-$ mnp-payment --subaddr 1 --amount 650000
+$ mnp payment subaddr 1 --amount 650000
 monero:Bdxcxb5WkE84HuNyzoZvTPincGgPkZFXKfeQkpwSHew1cWwNcBXN4bY9YXY9dAHfibRBCrX92JwzmASMXsfrRnQqMo3ubLB?tx_amount=0.000000650000
 ```
 Returns a Monero URI string.
@@ -50,7 +50,7 @@ Returns a random 16-hex character payment ID.
 Use the generated payment ID to create an integrated address, combining it with your primary address:
 ```bash
 # Create an integrated address.
-$ echo $mypaymentId | mnp-payment
+$ echo $mypaymentId | mnp payment
 AAkPz3y5yNweDPWW7FZoqd1 ... 5kqxkfnou78gMMeg
 ```
 Returns an integrated address with the provided payment ID, enabling efficient tracking of payments.
@@ -58,7 +58,7 @@ Returns an integrated address with the provided payment ID, enabling efficient t
 #### **Add an Amount (Optional):**
 If a specific amount needs to be included in the payment, you can do so using the **```--amount```** option:
 ```bash
- $ echo $mypayment | mnp-payment --amount 50000
+ $ echo $mypayment | mnp payment --amount 50000
 monero:AAkPz3y5yNweDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhfT5kqxkfnou78gMMeg?tx_amount=0.000000050000
 ```
 Returns a Monero URI string.
@@ -74,8 +74,8 @@ sudo apt-get install qrencode
 ### **Generate QR Code:**
 Use qrencode to generate a QR code from the Monero URI string:
 ```bash
-mnp-payment --subaddr 1 | tr -d '\n' | qrencode -t UTF8
+mnp payment subaddr 1 | tr -d '\n' | qrencode -t UTF8
 ```
 Monerujo has some problems with \n terminated strings, so it is better to remove them.
 
-These methods provide flexible options for setting up payments using mnp. Every output of ```mnp-payment``` can be used to create an QR-Code. 
+These methods provide flexible options for setting up payments using mnp. Every output of ```mnp payment``` can be used to create an QR-Code. 
