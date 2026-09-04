@@ -1,6 +1,6 @@
 # ~/.mnp.ini
 
-The config file makes things easier. It is used by `mnp`, `mnpd` and `mnp-payment`.
+The config file makes things easier. It is used by `mnp`.
 
 ```bash
 ; Monero named pipes (mnp)
@@ -10,7 +10,7 @@ The config file makes things easier. It is used by `mnp`, `mnpd` and `mnp-paymen
 user = username                 ;rpc user
 password = password             ;rpc password
 host = 127.0.0.1                ;rpc ip address or domain
-port = 18083                    ;rpc port
+port = 18082                    ;rpc port
 
 [mnp]                           ;general mnp configuration
 verbose = 0                     ;verbose mode
@@ -28,7 +28,7 @@ pipe = rw-------                ;permission of pipes rwxrwxrwx
 
 # RPC Server Settings
 rpc-bind-ip=127.0.0.1
-rpc-bind-port=18083
+rpc-bind-port=18082
 
 # RPC Authentication
 rpc-login=username:password
