@@ -5,8 +5,6 @@ Monero named pipes (mnp) is a lightweight wallet designed to monitor incoming pa
 
 ```bash
 /tmp/mywallet/
-├── balance
-├── bc_height
 ├── "double_spend_alert"
 ├── "rpc_connection_alert"
 ├── transactions
@@ -28,7 +26,7 @@ Monero Named Pipes uses the »monero-wallet-rpc« API to communicate with the Mo
 ```bash
 +---------+             +-------------------+              +-----+
 |         | +---------> |                   | +----------> |     |
-| monerod | 18081/18082 | monero wallet rpc |  18083 rpc   | mnp |
+| monerod |    18081    | monero wallet rpc |  18082 rpc   | mnp |
 |         | <---------+ |                   | <----------+ |     |
 +----+----+             +-------------------+              +--+--+
      |                  |                                     |
@@ -49,7 +47,7 @@ Monero Named Pipes uses the »monero-wallet-rpc« API to communicate with the Mo
 
 1. monerod. Keeps the blockchain in sync,
 2. monero-wallet-rpc. Listens on rpc port and takes care of your wallet,
-3. mnp-payment or mnp talk to monero_wallet_rpc.
+3. mnp talks to monero_wallet_rpc.
 
 ## Information
 
