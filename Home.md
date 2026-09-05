@@ -26,7 +26,7 @@ Monero Named Pipes uses the »monero-wallet-rpc« API to communicate with the Mo
 ```bash
 +---------+             +-------------------+              +-----+
 |         | +---------> |                   | +----------> |     |
-| monerod |    18081    | monero wallet rpc |  18082 rpc   | mnp |
+| monerod |    18081    | monero wallet rpc |  18084 rpc   | mnp |
 |         | <---------+ |                   | <----------+ |     |
 +----+----+             +-------------------+              +--+--+
      |                  |                                     |
