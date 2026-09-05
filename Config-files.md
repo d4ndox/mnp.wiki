@@ -10,7 +10,7 @@ The config file makes things easier. It is used by `mnp`.
 user = username                 ;rpc user
 password = password             ;rpc password
 host = 127.0.0.1                ;rpc ip address or domain
-port = 18082                    ;rpc port
+port = 18084                    ;rpc port
 
 [mnp]                           ;general mnp configuration
 verbose = 0                     ;verbose mode
@@ -28,7 +28,7 @@ pipe = rw-------                ;permission of pipes rwxrwxrwx
 
 # RPC Server Settings
 rpc-bind-ip=127.0.0.1
-rpc-bind-port=18082
+rpc-bind-port=18084
 
 # RPC Authentication
 rpc-login=username:password
