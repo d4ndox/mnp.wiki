@@ -37,33 +37,6 @@ while true; do
 done
 ```
 
-## Monitor /tmp/wallet/bc_height
-requires `mnpd` _running_
-```bash
-#!/bin/bash
-
-FILE="/tmp/mywallet/bc_height"
-
-inotifywait -m -e close_write "$FILE" --format '%w %e %f' | while read path action file; do
-        bcheight=$(cat "$FILE")
-        echo "$bcheight"
-done
-```
-
-## Monitor /tmp/wallet/balance
-requires `mnpd` _running_
-```bash
-#!/bin/bash
-
-FILE="/tmp/mywallet/balance"
-
-inotifywait -m -e close_write "$FILE" --format '%w %e %f' | while read path action file; do
-        balance_piconero=$(cat "$FILE")
-        balance_monero=$(echo $balance_piconero 1000000000000 | awk '{ printf "%.12f\n", $1 / $2 }')
-        echo "$balance_monero"
-done
-```
-
 ## Monitor /tmp/wallet/txid
 
 ```bash
