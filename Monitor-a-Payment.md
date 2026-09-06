@@ -1,4 +1,4 @@
-## Monitor /tmp/wallet/transactions
+## Monitor /tmp/mywallet/transactions
 
 ```bash
 #!/bin/bash
@@ -37,7 +37,7 @@ while true; do
 done
 ```
 
-## Monitor /tmp/wallet/txid
+## Monitor /tmp/mywallet/txid
 
 ```bash
 #!/bin/bash
@@ -72,7 +72,7 @@ while true; do
 done
 ```
 
-## Monitor /tmp/wallet/rpc_connection_alert
+## Monitor /tmp/mywallet/rpc_connection_alert
 
 ```bash
 #!/bin/bash
