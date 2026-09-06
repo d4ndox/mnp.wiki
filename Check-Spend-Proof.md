@@ -40,6 +40,7 @@ if echo "$TXID" |
 else
     echo "invalid signature"
 fi
+```
 
 ## Example Script
 
