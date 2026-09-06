@@ -58,7 +58,7 @@ Returns an integrated address with the provided payment ID, enabling efficient t
 #### **Add an Amount (Optional):**
 If a specific amount needs to be included in the payment, you can do so using the **```--amount```** option:
 ```bash
- $ echo $mypayment | mnp payment --amount 50000
+ $ echo "$mypaymentId" | mnp payment --amount 50000
 monero:AAkPz3y5yNweDPWW7FZoqd1Nwvhfh2UbAMBR4UeGPi1aWpERgmE3ChMeJZJ2RnkMueHdL7XXwdkQJ5As8XRhTKAhfT5kqxkfnou78gMMeg?tx_amount=0.000000050000
 ```
 Returns a Monero URI string.
