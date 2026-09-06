@@ -74,10 +74,6 @@ else
     exit 1
 fi
 
-confirmation=$(echo "$ret" | cut -d$'\t' -f1)
-received=$(echo "$ret" | cut -d$'\t' -f2)
-
-echo "Confirmation: $confirmation"
 echo -e "$received \033[38;2;76;76;76mpicoX\033[38;2;255;102;0mM\033[38;2;76;76;76mR\033[0m"
 echo "$received" | awk -v PICO="$PICO" '{ printf "%.12f \033[38;2;76;76;76mX\033[38;2;255;102;0mM\033[38;2;76;76;76mR\033[0m\n", $1 / PICO }'
 exit 0
