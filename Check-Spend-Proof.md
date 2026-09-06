@@ -26,16 +26,20 @@ mnp tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91
 #OR
 echo 563bd8ddd9a03adec948673aee6d8ed87b400662d8dab81d19404c6f59da4fa3 | mnp tx-proof --address 7AwVkvn6ewgMVGzT7VGHv69bKT7kf7ULDViSC6tv1Ad9XyYiv4gwXSL91tXheG9GGWbm6kZbS2uZQSABY72vyAuKGNCeQSu --signature $(cat monero_tx_proof)
 ```
-Returns : **confirmation** AND **_received_ amount**
 
-You can also test for the return value of mnp. 
+Returns: `true` or `false`.
+
+The exit status can be used by shell scripts:
+
 ```bash
-if [ $? -eq 0 ]; then
+if echo "$TXID" |
+    mnp tx-proof \
+        --address "$ADDR" \
+        --signature "$SIGN" >/dev/null; then
     echo "valid signature"
 else
     echo "invalid signature"
 fi
-```
 
 ## Example Script
 
