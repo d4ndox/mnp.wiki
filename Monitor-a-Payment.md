@@ -56,7 +56,7 @@ while true; do
 done
 ```
 
-## Monitor /tmp/wallet/double_spend_alert
+## Monitor /tmp/mywallet/double_spend_alert
 
 ```bash
 #!/bin/bash
