@@ -37,7 +37,16 @@ Run:
 ~/.config/mnp/
 ```
 
-For compatibility with the current `mnp` binary, it also creates:
+During setup, choose the number of confirmations used for transaction notification:
+
+```text
+Confirmations [0]:
+```
+
+* `0` — notify when the transaction is detected in the txpool
+* `1` or more — notify after the selected number of confirmations
+
+For compatibility with the current `mnp` binary, `setup.sh` also creates:
 
 ```text
 ~/.mnp.ini -> ~/.config/mnp/mnp.ini
@@ -45,7 +54,7 @@ For compatibility with the current `mnp` binary, it also creates:
 
 ### Run
 
-Start Monero and the wallet RPC:
+Start `monerod` and `monero-wallet-rpc`:
 
 ```bash
 ./start.sh
@@ -61,12 +70,6 @@ Check the connection:
 
 ```bash
 mnp balance
-```
-
-or:
-
-```bash
-mnp payment list
 ```
 
 ### Stop
