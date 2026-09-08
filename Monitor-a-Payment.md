@@ -108,4 +108,4 @@ find /tmp/mywallet/transactions -type p -exec cat {} \;
 ```
 ```bash
 mnp --retry < /tmp/mywallet/rpc_connection_alert
-``
+```
