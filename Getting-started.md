@@ -1,33 +1,90 @@
-Getting started is the **hardest part**. It requires patience and some preparation.
-Below is a checklist to make it easier for you:
+# Getting Started
+
+Getting started requires a few preparation steps.
+
+It is recommended to use a view-only wallet because the wallet used with `monero-wallet-rpc` is a hot wallet.
 
 ## Checklist
-_It is recommended to use a view only wallet, because it's a hot wallet._
 
 ### Prepare
-- [ ] Download Monero command-line tools @ getmonero.org (comes with monero-wallet-cli, monerod and monero-wallet-rpc),
-- [ ] Generate a new wallet `monero-wallet-cli --generate-new-wallet mywallet`,
-- [ ] Generate a view only wallet [OPTIONAL] `./monero-wallet-cli --generate-from-view-key view-only-wallet` [OPTIONAL],
-- [ ] Compile mnp. See ([build mnp](https://github.com/d4ndox/mnp/wiki/Build-mnp.)).
-### Configure
-_To ensure that communication between monero-wallet-rpc and mnp works well, the configuration files should be coordinated._
-See ([config files](https://github.com/d4ndox/mnp/wiki/Config-files)):
-- [ ] Edit the config file `vim ~/.monero-wallet-rpc.cfg`,
-- [ ] Edit the config file `vim ~/.mnp.ini`.
-### Run
-- [ ] Start `mnp init` it creates the working directory `/tmp/mywallet`,
-- [ ] Start `monerod --detach`. It keeps the blockchain in sync,
-- [ ] Start `monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfg"`. It listens on rpc port and takes care of your wallet,
 
-#### Example:
+* Download the Monero command-line tools from [[getmonero.org](https://www.getmonero.org/downloads/)](https://www.getmonero.org/downloads/). The package includes `monero-wallet-cli`, `monerod` and `monero-wallet-rpc`.
+* Generate a wallet:
+
 ```bash
-$ mnp init
-$ monerod
-$ monero-wallet-rpc --config-file ~/.monero-wallet-rpc.cfg
-$ mnp payment list
+monero-wallet-cli --generate-new-wallet mywallet
 ```
-If `mnp payment list` fails, adapt rpc configuration in `~/.mnp.ini`
+
+* Optionally generate a view-only wallet:
+
+```bash
+monero-wallet-cli --generate-from-view-key view-only-wallet
+```
+
+* Compile and install `mnp`. See [Build mnp](Build-mnp.).
+
+### Configure
+
+Run:
+
+```bash
+./setup.sh
+```
+
+`setup.sh` selects the wallet and network and creates the configuration under:
+
+```text
+~/.config/mnp/
+```
+
+For compatibility with the current `mnp` binary, it also creates:
+
+```text
+~/.mnp.ini -> ~/.config/mnp/mnp.ini
+```
+
+### Run
+
+Start Monero and the wallet RPC:
+
+```bash
+./start.sh
+```
+
+Initialise the `mnp` working directory:
+
+```bash
+mnp init
+```
+
+Check the connection:
+
+```bash
+mnp balance
+```
+
+or:
+
+```bash
+mnp payment list
+```
+
+### Stop
+
+Stop `monero-wallet-rpc`:
+
+```bash
+./stop.sh
+```
+
+`monerod` continues running by default.
+
+To stop both:
+
+```bash
+./stop.sh --all
+```
 
 ### Next Step
-The next step from here is to [setup a payment](https://github.com/d4ndox/mnp/wiki/Setup-a-payment)
-and [monitor a paymnet](https://github.com/d4ndox/mnp/wiki/Monitor-a-payment).
+
+The next step is to [Set Up a Payment](Setup-a-Payment) and [Monitor a Payment](Monitor-a-Payment).
