@@ -85,3 +85,27 @@ while true; do
     fi
 done
 ```
+
+## Named Pipes Interface
+
+`mnp` exposes transaction state and alert events through POSIX FIFOs using a small, line-oriented interface designed for direct consumption by standard Unix tools and shell scripts.
+
+| Entry | Content | Meaning |
+|---|---|---|
+| `txid` | `TXID (PAYMENT_ID \| ADDRESS)` | Processed transaction and identifier/address |
+| `rpc_connection_alert` | `TXID` | Wallet RPC communication failed for the transaction |
+| `double_spend_alert` | `TXID (PAYMENT_ID \| ADDRESS)` | A double-spend condition was reported |
+| `transactions/<TXID>/<PAYMENT_ID\|ADDRESS>` | `AMOUNT` | Received amount in Monero atomic units |
+
+```bash
+cat /tmp/mywallet/txid
+```
+```bash
+cat /tmp/mywallet/rpc_connection_alert
+```
+```bash
+find /tmp/mywallet/transactions -type p -exec cat {} \;
+```
+```bash
+mnp --retry < /tmp/mywallet/rpc_connection_alert
+``
