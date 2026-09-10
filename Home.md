@@ -49,6 +49,12 @@ It enables users to control and track incoming payments through command-line too
 | `mnp sign [--subaddr INDEX] [MESSAGE]` | Sign arbitrary data using the wallet view key. Reads from stdin if `MESSAGE` is omitted. |
 | `mnp verify ADDRESS SIGNATURE [MESSAGE]` | Verify a Monero message signature. Reads from stdin if `MESSAGE` is omitted and returns `true` or `false`. |
 
+### Transactions
+
+Command | Description
+-- | --
+mnp transactions [OPTIONS] | List wallet transactions. Supports --in, --out, --pending, --failed, and --pool.
+
 ### Wallet Information
 
 | Command | Description |
