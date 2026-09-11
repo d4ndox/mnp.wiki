@@ -25,7 +25,7 @@ SUBADDR_INDEX | Subaddress index for incoming transactions. Outgoing transaction
 
 mnp transactions |
     awk -F'\t' -v txid="$TXID" '$2 == txid'
-</code></pre><p>A simple <code>grep</code> also works:</p><pre><code class="language-bash">mnp transactions | grep "$TXID"
+</code></pre><p>A simple <code>grep</code> also works:</p><pre><code class="language-bash">mnp transactions | grep -F "$TXID"
 </code></pre><h2>Filter by Subaddress</h2><p>Show only TXID and address for incoming transactions received on subaddress index <code>0</code>:</p><pre><code class="language-bash">mnp transactions --in |
     awk -F'\t' 'NR &gt; 1 &amp;&amp; $8 == 0 {print $2 "\t" $7}'
 </code></pre><p>Keep the header:</p><pre><code class="language-bash">mnp transactions --in |
