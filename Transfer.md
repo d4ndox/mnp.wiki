@@ -1,5 +1,3 @@
-# Transfer
-
 `mnp transfer` sends Monero through `monero-wallet-rpc`.
 
 It supports either Monero payment URIs or explicit address/amount pairs.
