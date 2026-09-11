@@ -93,60 +93,16 @@ mnp transfer \
     --amount 333333
 ```
 
-Not allowed:
-
-```bash
-mnp transfer \
-    'monero:INTEGRATED_ADDRESS?tx_amount=0.000000333333' \
-    'monero:ADDRESS?tx_amount=0.000000066565'
-```
-
-Not allowed:
-
-```bash
-mnp transfer \
-    --address INTEGRATED_ADDRESS --amount 333333 \
-    --address ADDRESS --amount 66565
-```
-
-The command returns:
-
-```text
-mnp transfer: payment ID requires a single destination
-```
-
-## Validation
-
-In URI mode, the URI is parsed through `monero-wallet-rpc`.
-
-A URI without an amount is rejected:
-
-```bash
-mnp transfer 'monero:ADDRESS'
-```
-
-```text
-mnp transfer: URI amount is required
-```
-
-Invalid URI input is rejected:
-
-```bash
-mnp transfer foo
-```
-
-```text
-mnp transfer: invalid Monero URI 'foo'
-```
-
-In address mode, addresses and atomic-unit amounts are validated locally before the transfer RPC is sent.
-
 ## Verify outgoing transfers
 
 Outgoing transfers can be checked with:
 
 ```bash
-mnp transactions --out
+mnp transactions --out | head
+```
+or
+```bash
+mnp transactions | grep -F "$TXID"
 ```
 
 For a multi-destination transfer, each destination is shown on a separate row with the same transaction ID.
