@@ -1,4 +1,4 @@
-<html><head></head><body><h1>Transactions</h1><p><code>mnp transactions</code> lists transactions known to the configured Monero wallet.</p><p>The command uses <code>monero-wallet-rpc</code> and prints tab-separated output with a header so the result can be used both interactively and in shell scripts.</p><h2>List All Transactions</h2><pre><code class="language-bash">mnp transactions
+<p><code>mnp transactions</code> lists transactions known to the configured Monero wallet.</p><p>The command uses <code>monero-wallet-rpc</code> and prints tab-separated output with a header so the result can be used both interactively and in shell scripts.</p><h2>List All Transactions</h2><pre><code class="language-bash">mnp transactions
 </code></pre><p>Example output:</p><pre><code class="language-text">TYPE	TXID	AMOUNT	CONFIRMATIONS	HEIGHT	LOCKED	ADDRESS	SUBADDR_INDEX
 in	dda29af17bc00660fff023a3d6ac18640b517f6be88dacb195ec3946d8c322c3	55555	2441	2202429	false	53xiXt...	0
 out	f7394463e64f695661481650257c287858c1d802a70effedc7f5ec2ce12f618e	55555	2441	2202429	false	5DfPYh...	-
